@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GAKM – गढ़ी अहबरान खेल महोत्सव 2026 | खेल से मेल, गाँव बनेगा मजबूत">
+<meta name="keywords" content="GAKM, गढ़ी अहबरान, खेल महोत्सव 2026">
+<meta property="og:title" content="GAKM – गढ़ी अहबरान खेल महोत्सव 2026">
+<title>GAKM – गढ़ी अहबरान खेल महोत्सव 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --saffron:#FF6B00;--saffron2:#FF8C3A;--saffronD:#CC5500;
+  --green:#1B7A3A;--green2:#27AE60;
+  --blue:#1565C0;--blue2:#1976D2;
+  --gold:#FFD700;
+  --dark:#0D1B2A;--dark2:#1A2A3A;
+  --white:#fff;--cream:#FFF8F2;--light:#F8F9FA;
+  --text:#1A1A2E;--text2:#4A5568;--text3:#718096;
+  --radius:16px;--radius-sm:10px;
+  --shadow:0 8px 32px rgba(0,0,0,0.10);
+  --transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--text);overflow-x:hidden;}
+h1,h2,h3,h4,.hindi{font-family:'Baloo 2',sans-serif;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:var(--saffron);border-radius:3px;}
+
+/* LOADER */
+#pageLoader{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,var(--dark),var(--dark2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity 0.6s ease;}
+#pageLoader .ll{font-family:'Baloo 2',sans-serif;font-size:2.8rem;font-weight:900;color:var(--gold);animation:pulse 1.5s infinite;text-align:center;}
+#pageLoader .ls{color:rgba(255,255,255,0.5);font-size:0.85rem;}
+.lb{width:200px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.lbf{height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:2px;animation:lbar 1.8s ease-in-out infinite;}
+@keyframes lbar{0%{width:0%}60%{width:85%}100%{width:0%}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+#pageLoader.hide{opacity:0;pointer-events:none;}
+
+/* ANNOUNCE */
+#announceBanner{display:none;background:linear-gradient(90deg,var(--saffron),var(--saffronD),var(--saffron));background-size:200%;animation:shimmer 3s linear infinite;color:#fff;padding:9px 1rem;text-align:center;font-size:0.8rem;font-weight:700;position:sticky;top:0;z-index:1001;}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+
+/* NAVBAR */
+#nav{position:sticky;top:0;z-index:1000;background:rgba(13,27,42,0.97);backdrop-filter:blur(16px);border-bottom:2px solid rgba(255,107,0,0.3);padding:0 1.5rem;height:64px;display:flex;align-items:center;justify-content:space-between;transition:var(--transition);}
+#nav.sc{border-bottom-color:var(--saffron);box-shadow:0 4px 24px rgba(0,0,0,0.3);}
+.nb{display:flex;align-items:center;gap:12px;}
+.nbf{display:flex;flex-direction:column;width:26px;height:17px;border-radius:3px;overflow:hidden;flex-shrink:0;}
+.nbf span{flex:1;}
+.nbf span:nth-child(1){background:var(--saffron);}
+.nbf span:nth-child(2){background:#fff;}
+.nbf span:nth-child(3){background:var(--green);}
+.nbn{font-family:'Baloo 2',sans-serif;font-size:1.1rem;font-weight:900;color:var(--gold);}
+.nbs{font-size:0.6rem;color:rgba(255,255,255,0.45);}
+.nl{display:flex;gap:2px;list-style:none;}
+.nl a{color:rgba(255,255,255,0.7);font-size:0.75rem;font-weight:500;padding:7px 10px;border-radius:8px;transition:var(--transition);white-space:nowrap;}
+.nl a:hover,.nl a.act{background:var(--saffron);color:#fff;}
+.nl .live{color:#FF6B6B;font-weight:700;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+.nl .ncta{background:var(--saffron);color:#fff!important;border-radius:20px!important;font-weight:700!important;}
+.hbg{display:none;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;}
+.mn{display:none;flex-direction:column;position:sticky;z-index:999;background:rgba(13,27,42,0.99);padding:1rem;gap:4px;border-bottom:2px solid rgba(255,107,0,0.2);}
+.mn.open{display:flex;}
+.mn a{color:rgba(255,255,255,0.8);padding:11px 16px;border-radius:10px;font-size:0.88rem;font-family:'Baloo 2',sans-serif;font-weight:600;transition:var(--transition);}
+.mn a:hover{background:var(--saffron);color:#fff;}
+@media(max-width:980px){.nl{display:none;}.hbg{display:block;}}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:100px 1.5rem 80px;background:linear-gradient(160deg,#060D1A 0%,#0D2137 40%,#0A1F12 70%,#060D1A 100%);}
+.hprt{position:absolute;inset:0;overflow:hidden;}
+.hprt .pp{position:absolute;width:3px;height:3px;background:rgba(255,215,0,0.5);border-radius:50%;animation:fp linear infinite;}
+@keyframes fp{0%{transform:translateY(110vh);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100px);opacity:0}}
+.hglow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 25% 50%,rgba(255,107,0,0.09),transparent 60%),radial-gradient(ellipse 60% 50% at 75% 40%,rgba(27,122,58,0.08),transparent 60%);}
+.hc{position:relative;z-index:1;text-align:center;max-width:920px;margin:0 auto;}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,0,0.12);border:1px solid rgba(255,107,0,0.35);color:var(--saffron2);font-size:0.72rem;font-weight:700;letter-spacing:2px;padding:7px 18px;border-radius:30px;margin-bottom:1.5rem;text-transform:uppercase;backdrop-filter:blur(8px);animation:fD 0.8s ease;}
+.ht1{font-family:'Baloo 2',sans-serif;font-weight:900;font-size:clamp(2rem,6vw,4.5rem);line-height:1.1;color:var(--gold);text-shadow:0 0 40px rgba(255,215,0,0.25);animation:fU 0.9s ease 0.1s both;margin-bottom:0.3rem;}
+.ht2{font-size:clamp(0.9rem,2.5vw,1.3rem);color:rgba(255,255,255,0.45);font-weight:400;letter-spacing:1px;animation:fU 1s ease 0.2s both;margin-bottom:1rem;}
+.hsl{font-family:'Baloo 2',sans-serif;font-size:clamp(1.1rem,3vw,1.8rem);color:rgba(255,255,255,0.9);font-weight:700;animation:fU 1s ease 0.3s both;margin-bottom:2.5rem;}
+.hsl .dot{color:var(--saffron);margin:0 10px;}
+.hsl .hi{color:#4CAF50;}
+.hbtns{display:flex;flex-wrap:wrap;gap:0.9rem;justify-content:center;animation:fU 1s ease 0.4s both;margin-bottom:3rem;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:50px;border:none;cursor:pointer;font-weight:700;font-size:0.88rem;transition:var(--transition);font-family:'Poppins',sans-serif;white-space:nowrap;}
+.btn:active{transform:scale(0.97);}
+.bsf{background:linear-gradient(135deg,var(--saffron),var(--saffronD));color:#fff;box-shadow:0 4px 20px rgba(255,107,0,0.35);}
+.bsf:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(255,107,0,0.5);}
+.bwa{background:linear-gradient(135deg,#128C7E,#25D366);color:#fff;}
+.bwa:hover{transform:translateY(-3px);}
+.byt{background:linear-gradient(135deg,#C62828,#FF0000);color:#fff;}
+.byt:hover{transform:translateY(-3px);}
+.big{background:linear-gradient(135deg,#833AB4,#E1306C,#F77737);color:#fff;}
+.big:hover{transform:translateY(-3px);}
+.bgrn{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;}
+.bgrn:hover{transform:translateY(-3px);}
+.bbl{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;}
+.bbl:hover{transform:translateY(-3px);}
+.bout{background:transparent;border:2px solid var(--saffron);color:var(--saffron);}
+.bout:hover{background:var(--saffron);color:#fff;}
+.bsm{padding:8px 18px;font-size:0.8rem;}
+.hst{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;animation:fU 1s ease 0.5s both;}
+.hst .sn{font-family:'Baloo 2',sans-serif;font-size:2.2rem;font-weight:900;color:var(--gold);line-height:1;text-shadow:0 0 20px rgba(255,215,0,0.3);}
+.hst .sl{font-size:0.72rem;color:rgba(255,255,255,0.55);margin-top:2px;}
+.hdiv{position:absolute;bottom:0;left:0;right:0;height:70px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70'%3E%3Cpath fill='%23F8F9FA' d='M0,35L60,40C120,45,240,55,360,57C480,59,600,53,720,47C840,41,960,35,1080,38C1200,41,1320,51,1380,56L1440,60L1440,70L0,70Z'/%3E%3C/svg%3E") no-repeat bottom;background-size:cover;}
+@keyframes fU{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fD{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+.sec{padding:90px 1.5rem;}
+.sec-alt{background:var(--cream);}
+.ctr{max-width:1140px;margin:0 auto;}
+.sh{text-align:center;margin-bottom:3.5rem;}
+.sey{display:inline-block;background:linear-gradient(135deg,var(--saffron),var(--saffronD));color:#fff;font-size:0.68rem;font-weight:700;letter-spacing:2.5px;padding:5px 16px;border-radius:30px;text-transform:uppercase;margin-bottom:1rem;}
+.st{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:900;color:var(--text);line-height:1.2;}
+.st .ac{color:var(--saffron);}
+.st .gr{color:var(--green);}
+.ssub{color:var(--text3);margin-top:0.5rem;font-size:0.9rem;}
+.dl{width:52px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--saffron),var(--green));margin:0.8rem auto 0;}
+.rev{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.rev.vis{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:0.1s;}.rd2{transition-delay:0.2s;}.rd3{transition-delay:0.3s;}
+
+/* ABOUT */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+@media(max-width:768px){.ag{grid-template-columns:1fr;gap:2rem;}}
+.atxt p{color:var(--text2);line-height:1.9;margin-bottom:1rem;font-size:0.92rem;}
+.aff{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:1.5rem;}
+@media(max-width:480px){.aff{grid-template-columns:1fr;}}
+.fc{background:#fff;border-radius:var(--radius-sm);padding:1rem 1.2rem;border-left:4px solid var(--saffron);box-shadow:0 2px 12px rgba(0,0,0,0.06);transition:var(--transition);}
+.fc:hover{transform:translateX(4px);}
+.fc:nth-child(2){border-left-color:var(--green);}
+.fc:nth-child(3){border-left-color:var(--blue);}
+.fc:nth-child(4){border-left-color:#9C27B0;}
+.fc:nth-child(5){border-left-color:#FF9800;}
+.fc:nth-child(6){border-left-color:#009688;}
+.fc .fi{font-size:1.4rem;margin-bottom:4px;}
+.fc h4{font-size:0.82rem;font-weight:700;}
+.fc p{font-size:0.73rem;color:var(--text3);margin-top:2px;font-family:'Baloo 2',sans-serif;}
+.avc{background:linear-gradient(145deg,var(--saffron) 0%,var(--saffronD) 60%,#8B0000 100%);border-radius:24px;padding:3rem 2rem;text-align:center;color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(255,107,0,0.3);}
+.avc::before{content:'🏆';position:absolute;right:-15px;top:-15px;font-size:7rem;opacity:0.08;}
+.avc .avy{font-size:4rem;font-weight:900;opacity:0.12;position:absolute;bottom:0.5rem;right:1rem;font-family:'Baloo 2',sans-serif;}
+.avc h2{font-size:2.5rem;font-weight:900;}
+.avc .avt{font-size:1rem;opacity:0.85;margin-bottom:1.5rem;}
+.avm{font-size:1.3rem;font-weight:800;margin:0.4rem 0;}
+.avs{display:flex;gap:1.5rem;justify-content:center;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.2);}
+.avs .an{font-size:1.8rem;font-weight:900;}.avs .al{font-size:0.68rem;opacity:0.7;}
+
+/* GAMES */
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:1rem;}
+.gc{background:#fff;border-radius:var(--radius);padding:1.4rem 1rem;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.07);transition:var(--transition);border:2px solid transparent;}
+.gc:hover{transform:translateY(-6px);border-color:var(--saffron);box-shadow:0 16px 48px rgba(255,107,0,0.15);}
+.gc .gi{font-size:2rem;margin-bottom:0.5rem;display:block;}
+.gc h4{font-size:0.82rem;font-weight:700;}
+.gc .gh{font-family:'Baloo 2',sans-serif;font-size:0.8rem;color:var(--saffron);margin-top:2px;}
+.gb{display:inline-block;font-size:0.62rem;font-weight:700;padding:3px 9px;border-radius:12px;margin-top:6px;}
+.gbw{background:#FCE4EC;color:#C2185B;}.gbi{background:#E3F2FD;color:#1565C0;}
+.gbo{background:#E8F5E9;color:#2E7D32;}.gbt{background:#FFF3E0;color:#E65100;}
+
+/* RULES */
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1rem;}
+.rc{background:#fff;border-radius:var(--radius-sm);padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:1rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);transition:var(--transition);border-left:4px solid var(--green);}
+.rc:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.1);}
+.rc .rn{min-width:32px;height:32px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.8rem;flex-shrink:0;}
+.rc .rtl{font-size:0.8rem;font-weight:700;color:var(--dark);margin-bottom:2px;}
+.rc .rtx{font-size:0.78rem;color:var(--text2);line-height:1.6;}
+
+/* FORM */
+.fcard{background:#fff;border-radius:24px;padding:2.5rem;box-shadow:0 16px 64px rgba(0,0,0,0.1);max-width:740px;margin:0 auto;border-top:4px solid var(--saffron);}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr;}}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-size:0.72rem;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;}
+.fg input,.fg select,.fg textarea{padding:11px 14px;border:2px solid #e8e8e8;border-radius:var(--radius-sm);font-size:0.88rem;font-family:'Poppins',sans-serif;transition:var(--transition);background:#fafafa;color:var(--text);width:100%;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--saffron);background:#fff;box-shadow:0 0 0 3px rgba(255,107,0,0.08);}
+.fg textarea{resize:vertical;min-height:72px;}
+.fsuc{display:none;text-align:center;padding:1.5rem;background:linear-gradient(135deg,#E8F5E9,#F1F8E9);border:2px solid var(--green2);border-radius:var(--radius-sm);margin-top:1rem;color:var(--green);font-weight:700;animation:fU 0.4s ease;}
+.fsuc .si{font-size:2rem;display:block;margin-bottom:0.4rem;}
+.fbs{display:inline-flex;align-items:center;gap:6px;background:rgba(39,174,96,0.1);border:1px solid rgba(39,174,96,0.3);color:var(--green2);font-size:0.7rem;font-weight:700;padding:4px 12px;border-radius:20px;margin-top:0.6rem;}
+.fbs .fd{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.5s infinite;}
+
+/* LIVE SCORE */
+.ltk{background:linear-gradient(90deg,#8B0000,#CC0000,#8B0000);color:#fff;padding:0.6rem 1rem;text-align:center;font-size:0.78rem;font-weight:700;letter-spacing:1px;}
+.ltk::before{content:'🔴 LIVE SCORE UPDATE  •  ';}
+.scg{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:1.2rem;}
+.scc{background:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);transition:var(--transition);border-top:4px solid var(--saffron);}
+.scc:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(255,107,0,0.15);}
+.scc.slive{border-top-color:#CC0000;animation:lpulse 2s infinite;}
+@keyframes lpulse{0%,100%{box-shadow:0 8px 32px rgba(0,0,0,0.1)}50%{box-shadow:0 8px 32px rgba(198,40,40,0.18)}}
+.scc.sdone{border-top-color:var(--green2);}
+.scc.sup{border-top-color:var(--blue2);}
+.scm{font-size:0.82rem;font-weight:700;color:var(--dark);margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;}
+.sst{font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:12px;}
+.ssl{background:#FFEBEE;color:#CC0000;}.ssd{background:#E8F5E9;color:var(--green);}.ssu{background:#E3F2FD;color:var(--blue);}
+.svs{display:flex;align-items:center;gap:1rem;}
+.svt{flex:1;text-align:center;}
+.svn{font-size:0.8rem;font-weight:700;color:var(--text2);margin-bottom:4px;}
+.svsc{font-size:2.2rem;font-weight:900;font-family:'Baloo 2',sans-serif;color:var(--saffron);line-height:1;}
+.svv{font-size:0.72rem;font-weight:800;color:var(--text3);}
+.scmt{margin-top:0.8rem;font-size:0.73rem;color:var(--text3);text-align:center;padding-top:0.8rem;border-top:1px solid #f0f0f0;}
+
+/* WINNERS */
+.wtbs{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;justify-content:center;}
+.wb{background:#f0f0f0;border:none;padding:8px 18px;border-radius:30px;cursor:pointer;font-size:0.8rem;font-weight:600;transition:var(--transition);font-family:'Poppins',sans-serif;color:var(--text2);}
+.wb.act,.wb:hover{background:var(--saffron);color:#fff;}
+.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1rem;}
+.wc{background:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);text-align:center;transition:var(--transition);border-top:4px solid var(--gold);}
+.wc:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(255,107,0,0.15);}
+.wtr{font-size:2.8rem;margin-bottom:0.6rem;display:block;}
+.wgm{font-size:0.7rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
+.ww{font-size:1rem;font-weight:800;color:var(--dark);margin-top:0.3rem;}
+.wr{font-size:0.78rem;color:var(--text2);margin-top:0.2rem;}
+.wbst{font-size:0.78rem;color:var(--blue);margin-top:0.2rem;}
+
+/* SCHEDULE */
+.phc{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:1rem;}
+.phh{padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;}
+.ph1 .phh{background:linear-gradient(135deg,var(--blue),var(--blue2));}
+.ph2 .phh{background:linear-gradient(135deg,var(--green),var(--green2));}
+.ph3 .phh{background:linear-gradient(135deg,var(--saffron),var(--saffronD));}
+.phf .phh{background:linear-gradient(135deg,#6A1B9A,#AB47BC);}
+.phi{font-size:1.8rem;}
+.phh h3{color:#fff;font-size:1rem;font-weight:800;}
+.phh .phd{color:rgba(255,255,255,0.75);font-size:0.75rem;margin-top:2px;}
+.phb{padding:1.2rem 1.5rem;}
+.ptgs{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.ptg{background:#f5f5f5;border:1px solid #e5e5e5;border-radius:20px;padding:4px 12px;font-size:0.75rem;color:var(--text2);}
+
+/* GALLERY */
+.glg{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1rem;}
+.gli{aspect-ratio:4/3;border-radius:var(--radius-sm);overflow:hidden;background:linear-gradient(135deg,#e8e8e8,#f5f5f5);position:relative;cursor:pointer;transition:var(--transition);}
+.gli:hover{transform:scale(1.03);box-shadow:0 8px 24px rgba(0,0,0,0.15);}
+.gli img{width:100%;height:100%;object-fit:cover;}
+.glov{position:absolute;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:var(--transition);}
+.gli:hover .glov{opacity:1;}
+.glov i{color:#fff;font-size:1.5rem;}
+.gcap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.7));color:#fff;font-size:0.7rem;padding:1rem 0.8rem 0.5rem;}
+
+/* STREAM */
+.strc{background:#000;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;max-width:840px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;position:relative;}
+.strp{text-align:center;color:#fff;padding:2rem;}
+.strp .spi{font-size:3rem;color:#FF0000;margin-bottom:1rem;display:block;}
+.strp h3{font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;}
+.strp p{font-size:0.82rem;color:rgba(255,255,255,0.6);}
+.stre iframe{width:100%;height:100%;border:none;display:block;}
+
+/* SOCIAL */
+.socg{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem;}
+.socc{border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;color:#fff;transition:var(--transition);cursor:pointer;display:block;}
+.socc:hover{transform:translateY(-6px);}
+.socc .sci{font-size:2.5rem;margin-bottom:0.8rem;display:block;}
+.socc h3{font-size:0.92rem;font-weight:800;font-family:'Baloo 2',sans-serif;}
+.socc p{font-size:0.73rem;opacity:0.85;margin-top:0.3rem;}
+.swa{background:linear-gradient(135deg,#128C7E,#25D366);box-shadow:0 8px 24px rgba(37,211,102,0.25);}
+.sfb{background:linear-gradient(135deg,#1565C0,#1E88E5);box-shadow:0 8px 24px rgba(30,136,229,0.25);}
+.syt{background:linear-gradient(135deg,#C62828,#FF0000);box-shadow:0 8px 24px rgba(255,0,0,0.25);}
+.sig{background:linear-gradient(135deg,#833AB4,#E1306C,#F77737);box-shadow:0 8px 24px rgba(225,48,108,0.25);}
+
+/* CONTACT */
+.cntc{background:linear-gradient(145deg,var(--dark),var(--dark2));border-radius:24px;padding:3.5rem 2rem;text-align:center;max-width:600px;margin:0 auto;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.05);}
+.cct{color:var(--gold);font-size:1.8rem;font-weight:900;margin-bottom:0.3rem;}
+.ccn{color:var(--saffron2);font-size:1.3rem;font-weight:800;margin:0.8rem 0 0.3rem;}
+.cch{color:var(--gold);font-size:0.95rem;margin-bottom:1.5rem;font-family:'Baloo 2',sans-serif;}
+.cci p{font-size:0.82rem;color:rgba(255,255,255,0.65);margin-top:0.3rem;}
+
+/* LIGHTBOX */
+#lb{display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;}
+#lb.open{display:flex;}
+#lb img{max-width:90vw;max-height:90vh;border-radius:var(--radius-sm);}
+#lb .lbc{position:fixed;top:1.5rem;right:1.5rem;background:rgba(255,255,255,0.1);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:1.1rem;cursor:pointer;transition:var(--transition);}
+#lb .lbc:hover{background:rgba(255,255,255,0.2);}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,0.6);padding:3rem 1.5rem;text-align:center;}
+.flogo{font-family:'Baloo 2',sans-serif;font-size:1.2rem;font-weight:900;color:var(--gold);}
+.fsl{color:rgba(255,255,255,0.4);font-size:0.8rem;}
+.flinks{display:flex;flex-wrap:wrap;gap:0.8rem;justify-content:center;margin:1.2rem 0;}
+.flinks a{color:rgba(255,255,255,0.45);font-size:0.75rem;transition:var(--transition);}
+.flinks a:hover{color:var(--saffron);}
+.fcpy{font-size:0.7rem;color:rgba(255,255,255,0.25);margin-top:0.8rem;}
+
+/* TOAST */
+#toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:11px 24px;border-radius:30px;font-size:0.8rem;font-weight:600;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* EMPTY STATE */
+.empty{grid-column:1/-1;text-align:center;padding:3rem;color:var(--text3);}
+.empty .ei{font-size:3rem;display:block;margin-bottom:0.8rem;}
+.empty p{font-size:0.88rem;}
+
+@media(max-width:768px){.sec{padding:70px 1rem;}.fcard{padding:1.5rem;}.avc{padding:2rem 1.2rem;}}
+@media(max-width:480px){.hbtns .btn{width:100%;justify-content:center;}.hst{gap:1.5rem;}}
+</style>
+</head>
+<body>
+
+<div id="pageLoader">
+  <div class="ll">🏆 GAKM</div>
+  <div class="ls">गढ़ी अहबरान खेल महोत्सव 2026</div>
+  <div class="lb"><div class="lbf"></div></div>
+</div>
+
+<div id="announceBanner"></div>
+
+<nav id="nav">
+  <a class="nb" href="#home">
+    <div class="nbf"><span></span><span></span><span></span></div>
+    <div><div class="nbn">GAKM 2026</div><div class="nbs">Garhi Ahbaran Khel Mahotsav</div></div>
+  </a>
+  <ul class="nl">
+    <li><a href="#home">🏠 Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#games">🎮 खेल</a></li>
+    <li><a href="#rules">📋 Rules</a></li>
+    <li><a href="#register">📝 Register</a></li>
+    <li><a href="#livescore" class="live">🔴 Live</a></li>
+    <li><a href="#winners">🏆 Winners</a></li>
+    <li><a href="#gallery">🖼️ Gallery</a></li>
+    <li><a href="#streaming">📺 Stream</a></li>
+    <li><a href="#contact">📞 Contact</a></li>
+    <li><a href="#register" class="ncta">Register Now</a></li>
+  </ul>
+  <button class="hbg" onclick="tmn()"><i class="fas fa-bars"></i></button>
+</nav>
+<nav class="mn" id="mn">
+  <a href="#home" onclick="cmn()">🏠 Home</a>
+  <a href="#about" onclick="cmn()">ℹ️ About / परिचय</a>
+  <a href="#games" onclick="cmn()">🎮 खेल सूची</a>
+  <a href="#rules" onclick="cmn()">📋 Rules / नियम</a>
+  <a href="#register" onclick="cmn()">📝 Register</a>
+  <a href="#livescore" onclick="cmn()" style="color:#FF6B6B;">🔴 Live Score</a>
+  <a href="#winners" onclick="cmn()">🏆 Winners</a>
+  <a href="#gallery" onclick="cmn()">🖼️ Gallery</a>
+  <a href="#streaming" onclick="cmn()">📺 Live Stream</a>
+  <a href="#contact" onclick="cmn()">📞 Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hprt" id="hprt"></div>
+  <div class="hglow"></div>
+  <div class="hc">
+    <div class="hbadge"><i class="fas fa-trophy"></i> Official Website 2026 &nbsp;•&nbsp; <span id="fbst">Connecting...</span></div>
+    <h1 class="ht1 hindi">गढ़ी अहबरान खेल महोत्सव 2026</h1>
+    <div class="ht2">Garhi Ahbaran Khel Mahotsav — GAKM</div>
+    <div class="hsl hindi">खेल से मेल <span class="dot">•</span> <span class="hi">गाँव बनेगा मजबूत</span></div>
+    <div class="hbtns">
+      <a href="#register" class="btn bsf"><i class="fas fa-user-plus"></i> Register / पंजीकरण</a>
+      <a href="#" onclick="oWA(event)" class="btn bwa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="#" onclick="oYT(event)" class="btn byt"><i class="fab fa-youtube"></i> YouTube</a>
+      <a href="#" onclick="oIG(event)" class="btn big"><i class="fab fa-instagram"></i> Instagram</a>
+    </div>
+    <div class="hst">
+      <div><div class="sn" id="heroRC">0</div><div class="sl">Players Registered</div></div>
+      <div><div class="sn">17</div><div class="sl">खेल / Sports</div></div>
+      <div><div class="sn">45</div><div class="sl">Days Festival</div></div>
+      <div><div class="sn">4</div><div class="sl">Phases / चरण</div></div>
+    </div>
+  </div>
+  <div class="hdiv"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">About • हमारे बारे में</span>
+      <h2 class="st">महोत्सव का <span class="ac">उद्देश्य</span></h2>
+      <div class="dl"></div>
+      <p class="ssub">Purpose, Vision & Values of GAKM 2026</p>
+    </div>
+    <div class="ag">
+      <div class="atxt rev">
+        <p>गढ़ी अहबरान खेल महोत्सव (GAKM) हमारे गाँव के युवाओं को एक सशक्त मंच देने की पहल है। यह महोत्सव खेल भावना, आपसी मेल-मिलाप, और गाँव की एकता को बढ़ावा देता है।</p>
+        <p><strong>GAKM 2026</strong> brings together the youth of Garhi Ahbaran through sports — building discipline, unity, health, and a drug-free, proud village identity.</p>
+        <div class="aff">
+          <div class="fc"><div class="fi">🧒</div><h4>Youth Development</h4><p class="hindi">युवा विकास</p></div>
+          <div class="fc"><div class="fi">🤝</div><h4>Village Unity</h4><p class="hindi">गाँव की एकता</p></div>
+          <div class="fc"><div class="fi">👩</div><h4>Women Participation</h4><p class="hindi">महिला भागीदारी</p></div>
+          <div class="fc"><div class="fi">🚫</div><h4>Anti-Drug Mission</h4><p class="hindi">नशा मुक्त अभियान</p></div>
+          <div class="fc"><div class="fi">🏅</div><h4>Sports Culture</h4><p class="hindi">खेल संस्कृति</p></div>
+          <div class="fc"><div class="fi">⚖️</div><h4>Discipline & Values</h4><p class="hindi">अनुशासन और मूल्य</p></div>
+        </div>
+      </div>
+      <div class="rev rd2">
+        <div class="avc">
+          <div class="avy">2026</div>
+          <h2>GAKM</h2>
+          <div class="avt">गढ़ी अहबरान खेल महोत्सव</div>
+          <div class="avm hindi">🏆 खेल से मेल</div>
+          <div class="avm hindi">💪 गाँव बनेगा मजबूत</div>
+          <div class="avs">
+            <div><div class="an">17+</div><div class="al">खेल</div></div>
+            <div><div class="an">45</div><div class="al">दिन</div></div>
+            <div><div class="an">4</div><div class="al">चरण</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="sec sec-alt" id="games">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">खेल सूची • Games</span>
+      <h2 class="st">सभी <span class="ac">खेल प्रतियोगिताएँ</span></h2>
+      <div class="dl"></div>
+    </div>
+    <div class="gg rev" id="gamesGrid"></div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="sec" id="rules">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">नियम • Rules</span>
+      <h2 class="st">महोत्सव के <span class="gr">नियम</span></h2>
+      <div class="dl"></div>
+    </div>
+    <div class="rg rev" id="rulesGrid"></div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="sec sec-alt" id="register">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">Registration • पंजीकरण</span>
+      <h2 class="st">खिलाड़ी <span class="ac">पंजीकरण</span></h2>
+      <div class="dl"></div>
+      <p class="ssub">Register to participate in GAKM 2026</p>
+      <div class="fbs" id="fbsReg"><span class="fd"></span> Firebase — Data saves instantly</div>
+    </div>
+    <div class="fcard rev">
+      <div class="fgrid">
+        <div class="fg"><label>पूरा नाम / Full Name *</label><input type="text" id="fn" placeholder="अपना पूरा नाम"></div>
+        <div class="fg"><label>पिता का नाम / Father's Name *</label><input type="text" id="ff" placeholder="पिता का नाम"></div>
+        <div class="fg"><label>आयु / Age *</label><input type="number" id="fa" placeholder="उम्र" min="5" max="80"></div>
+        <div class="fg"><label>Mobile Number *</label><input type="tel" id="fm" placeholder="10-digit number"></div>
+        <div class="fg"><label>WhatsApp Number</label><input type="tel" id="fw" placeholder="Same as mobile if same"></div>
+        <div class="fg"><label>Team Name / टीम नाम</label><input type="text" id="ft" placeholder="Your team name"></div>
+        <div class="fg"><label>Select Game / खेल चुनें *</label>
+          <select id="fg">
+            <option value="">-- खेल चुनें / Select Game --</option>
+            <option>Ludo / लूडो</option><option>Carrom / कैरम</option>
+            <option>Chess / शतरंज</option><option>Cards / ताश</option>
+            <option>Women Cooking Competition</option><option>Women Kho-Kho</option>
+            <option>Women Patipara</option><option>Women Pittu</option>
+            <option>Hariya Danda / हरिया डंडा</option><option>Gilli Danda / गिल्ली डंडा</option>
+            <option>Tug of War / रस्साकशी</option><option>100m Race</option>
+            <option>400m Race</option><option>Boys Long Jump</option>
+            <option>Kabaddi / कबड्डी</option><option>Volleyball / वॉलीबॉल</option>
+            <option>Tennis Ball Cricket / क्रिकेट</option>
+          </select>
+        </div>
+        <div class="fg"><label>Aadhaar / Voter ID (Optional)</label><input type="file" id="fid" accept=".jpg,.jpeg,.png,.pdf"></div>
+        <div class="fg full"><label>Address / पता *</label><textarea id="fad" placeholder="अपना पूरा पता लिखें (गढ़ी अहबरान निवासी)"></textarea></div>
+      </div>
+      <div style="text-align:center;margin-top:1.5rem;">
+        <button class="btn bsf" onclick="doReg()" id="regBtn" style="padding:14px 40px;font-size:1rem;">
+          <i class="fas fa-paper-plane"></i> Submit Registration / पंजीकरण करें
+        </button>
+      </div>
+      <div class="fsuc" id="fsuc">
+        <span class="si">✅</span>
+        <strong>पंजीकरण सफल! Registration Saved to Firebase!</strong><br>
+        <span style="font-size:0.82rem;font-weight:400;">We'll contact you soon. WhatsApp Group join करें!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE SCORE -->
+<section class="sec" id="livescore">
+  <div class="ctr">
+    <div class="ltk">LIVE MATCH SCORES</div>
+    <div class="sh rev" style="margin-top:1.5rem;">
+      <span class="sey">Live Score • लाइव स्कोर</span>
+      <h2 class="st">मैच <span class="ac">स्कोरबोर्ड</span></h2>
+      <div class="dl"></div>
+      <p class="ssub">Real-time Firebase updates by Admin</p>
+    </div>
+    <div class="scg rev" id="scoreGrid">
+      <div class="empty"><span class="ei">📊</span><p>Loading scores from Firebase...</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WINNERS -->
+<section class="sec sec-alt" id="winners">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">Winners • विजेता</span>
+      <h2 class="st">खेल <span class="ac">विजेता बोर्ड</span></h2>
+      <div class="dl"></div>
+    </div>
+    <div class="wtbs rev" id="wtabs"></div>
+    <div class="wg" id="winnersGrid">
+      <div class="empty"><span class="ei">🏆</span><p>Winners will be announced soon!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="sec" id="schedule">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">Schedule • शेड्यूल</span>
+      <h2 class="st">45-दिवसीय <span class="gr">कार्यक्रम</span></h2>
+      <div class="dl"></div>
+    </div>
+    <div class="rev">
+      <div class="phc ph1"><div class="phh"><div class="phi">🎮</div><div><h3>Phase 1 – Indoor Games / इनडोर खेल</h3><div class="phd">Day 1–12</div></div></div><div class="phb"><div class="ptgs"><span class="ptg">🎲 Ludo</span><span class="ptg">🎯 Carrom</span><span class="ptg">♟️ Chess</span><span class="ptg">🃏 Cards</span><span class="ptg">👩‍🍳 Women Cooking</span></div></div></div>
+      <div class="phc ph2"><div class="phh"><div class="phi">🏃</div><div><h3>Phase 2 – Traditional & Women's Games</h3><div class="phd">Day 13–28</div></div></div><div class="phb"><div class="ptgs"><span class="ptg">👩 Women Kho-Kho</span><span class="ptg">👩 Patipara</span><span class="ptg">👩 Pittu</span><span class="ptg">🌿 Hariya Danda</span><span class="ptg">🪃 Gilli Danda</span><span class="ptg">💪 Tug of War</span></div></div></div>
+      <div class="phc ph3"><div class="phh"><div class="phi">🏅</div><div><h3>Phase 3 – Big Matches / बड़े मैच</h3><div class="phd">Day 29–44</div></div></div><div class="phb"><div class="ptgs"><span class="ptg">🏃 100m Race</span><span class="ptg">🏃 400m Race</span><span class="ptg">🦘 Long Jump</span><span class="ptg">🤼 Kabaddi</span><span class="ptg">🏐 Volleyball</span><span class="ptg">🏏 Cricket</span></div></div></div>
+      <div class="phc phf"><div class="phh"><div class="phi">🎉</div><div><h3>Day 45 – Mega Finale / महा समापन</h3><div class="phd">Grand Prize Distribution Ceremony</div></div></div><div class="phb"><div class="ptgs"><span class="ptg">🏆 Prize Distribution</span><span class="ptg">🌟 Best Player</span><span class="ptg">🎖️ Best Team</span><span class="ptg">🎭 Cultural Program</span><span class="ptg">🎤 Chief Guest</span></div></div></div>
+    </div>
+    <div id="fbSched" style="margin-top:1.5rem;"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec sec-alt" id="gallery">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">Gallery • गैलरी</span>
+      <h2 class="st">फोटो <span class="ac">गैलरी</span></h2>
+      <div class="dl"></div>
+    </div>
+    <div class="glg rev" id="galGrid">
+      <div class="empty"><span class="ei">📸</span><p>Loading gallery from Firebase...</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="lb">
+  <button class="lbc" onclick="clb()"><i class="fas fa-times"></i></button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<!-- STREAM -->
+<section class="sec" id="streaming">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">📺 Live Stream</span>
+      <h2 class="st">YouTube <span class="ac">Live</span></h2>
+      <div class="dl"></div>
+    </div>
+    <div class="strc rev" id="strc">
+      <div class="strp" id="strp">
+        <span class="spi"><i class="fab fa-youtube"></i></span>
+        <h3>लाइव स्ट्रीम जल्द शुरू होगी</h3>
+        <p>Subscribe to our YouTube Channel for live updates.</p>
+        <a href="#" onclick="oYT(event)" class="btn byt" style="margin-top:1.5rem;"><i class="fab fa-youtube"></i> Subscribe GAKM Channel</a>
+      </div>
+      <div class="stre" id="stre" style="display:none;width:100%;height:100%;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="sec sec-alt" id="social">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">Social Media • सोशल मीडिया</span>
+      <h2 class="st">हमारे साथ <span class="ac">जुड़ें</span></h2>
+      <div class="dl"></div>
+    </div>
+    <div class="socg rev">
+      <a href="#" onclick="oWA(event)" class="socc swa"><span class="sci"><i class="fab fa-whatsapp"></i></span><h3>Join WhatsApp Group</h3><p>अपडेट पाएं तुरंत</p></a>
+      <a href="#" onclick="oFB(event)" class="socc sfb"><span class="sci"><i class="fab fa-facebook-f"></i></span><h3>Follow Facebook</h3><p>GAKM Official Page</p></a>
+      <a href="#" onclick="oYT(event)" class="socc syt"><span class="sci"><i class="fab fa-youtube"></i></span><h3>Subscribe YouTube</h3><p>GAKM Official Channel</p></a>
+      <a href="#" onclick="oIG(event)" class="socc sig"><span class="sci"><i class="fab fa-instagram"></i></span><h3>Follow Instagram</h3><p>Photos • Reels • Stories</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="ctr">
+    <div class="sh rev">
+      <span class="sey">Contact • संपर्क</span>
+      <h2 class="st">संपर्क <span class="ac">करें</span></h2>
+      <div class="dl"></div>
+    </div>
+    <div class="cntc rev">
+      <div class="cct">📞 आयोजक / Organizer</div>
+      <div class="ccn">Rishabh Sisodia</div>
+      <div class="cch hindi">ऋषभ सिसोदिया उर्फ कृपाल भैया</div>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="#" onclick="oWA(event)" class="btn bwa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="tel:+91" class="btn bout" style="border-color:#fff;color:#fff;"><i class="fas fa-phone"></i> Call</a>
+      </div>
+      <div class="cci" style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);">
+        <p>📍 गढ़ी अहबरान, उत्तर प्रदेश, भारत</p>
+        <p>🌐 Powered by Firebase • GAKM 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">🏆 GAKM – गढ़ी अहबरान खेल महोत्सव 2026</div>
+  <div class="fsl hindi">खेल से मेल • गाँव बनेगा मजबूत</div>
+  <div class="flinks">
+    <a href="#home">Home</a><a href="#games">Games</a><a href="#register">Register</a>
+    <a href="#livescore">Live</a><a href="#winners">Winners</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+  </div>
+  <div class="fcpy">© 2026 GAKM — Organizer: Rishabh Sisodia (Kripal Bhaiya) | Powered by Firebase Firestore</div>
+</footer>
+
+<div id="toast"></div>
+
+<!-- FIREBASE MODULE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const cfg={apiKey:"AIzaSyDofStHVzO_D6VBQ8dHHEodgIWmKXOoSE8",authDomain:"meragav-bdc89.firebaseapp.com",projectId:"meragav-bdc89",storageBucket:"meragav-bdc89.firebasestorage.app",messagingSenderId:"1040183992371",appId:"1:1040183992371:web:ac8e1a7dd22cec0f000346",measurementId:"G-N46V6452ZJ"};
+const app=initializeApp(cfg);
+const db=getFirestore(app);
+window.__db=db;window.__aDoc=addDoc;window.__col=collection;window.__sts=serverTimestamp;
+document.getElementById('fbst').textContent='🟢 Firebase Live';
+document.getElementById('fbsReg').innerHTML='<span class="fd"></span> Firebase Connected';
+
+// SCORES listener
+onSnapshot(query(collection(db,'gakm_scores'),orderBy('createdAt','desc')),snap=>{
+  window.__scores=snap.docs.map(d=>({id:d.id,...d.data()}));renderScores();
+});
+// WINNERS
+onSnapshot(query(collection(db,'gakm_winners'),orderBy('createdAt','desc')),snap=>{
+  window.__winners=snap.docs.map(d=>({id:d.id,...d.data()}));renderWinners();
+});
+// GALLERY
+onSnapshot(query(collection(db,'gakm_gallery'),orderBy('createdAt','desc')),snap=>{
+  window.__gallery=snap.docs.map(d=>({id:d.id,...d.data()}));renderGallery();
+});
+// SETTINGS
+onSnapshot(collection(db,'gakm_settings'),snap=>{
+  snap.docs.forEach(d=>{
+    const dt=d.data();
+    if(d.id==='links') window.__links=dt;
+    if(d.id==='stream'&&dt.url) loadStream(dt.url);
+    if(d.id==='announcement'){
+      const b=document.getElementById('announceBanner');
+      if(dt.active&&dt.text){b.textContent='📢  '+dt.text;b.style.display='block';}
+      else{b.style.display='none';}
+    }
+  });
+});
+// REG COUNT
+onSnapshot(collection(db,'gakm_registrations'),snap=>{
+  document.getElementById('heroRC').textContent=snap.size;
+});
+// SCHEDULE
+onSnapshot(query(collection(db,'gakm_schedule'),orderBy('date','asc')),snap=>{
+  const items=snap.docs.map(d=>d.data());
+  const el=document.getElementById('fbSched');
+  if(items.length){
+    el.innerHTML='<h3 style="font-family:\'Baloo 2\',sans-serif;font-size:1.1rem;margin-bottom:1rem;color:var(--text);">📅 Match Schedule</h3>'+
+    items.map(s=>`<div style="background:#fff;border-radius:10px;padding:1rem 1.5rem;margin-bottom:0.6rem;box-shadow:0 2px 10px rgba(0,0,0,0.06);display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <div style="background:var(--saffron);color:#fff;border-radius:8px;padding:4px 14px;font-size:0.75rem;font-weight:700;white-space:nowrap;">${s.date||'TBD'} ${s.time||''}</div>
+      <div style="flex:1;"><div style="font-weight:700;font-size:0.88rem;">${s.game||''}</div>${s.teamA?`<div style="font-size:0.75rem;color:var(--text3);">${s.teamA} vs ${s.teamB||'TBD'}</div>`:''}</div>
+      ${s.venue?`<div style="font-size:0.72rem;color:var(--text3);"><i class="fas fa-map-marker-alt"></i> ${s.venue}</div>`:''}
+    </div>`).join('');
+  }
+});
+
+window.__fbReady=true;
+setTimeout(()=>{document.getElementById('pageLoader').classList.add('hide');setTimeout(()=>document.getElementById('pageLoader').style.display='none',600);},1400);
+
+// REGISTRATION
+window.doReg=async function(){
+  const name=document.getElementById('fn').value.trim();
+  const father=document.getElementById('ff').value.trim();
+  const age=document.getElementById('fa').value.trim();
+  const mobile=document.getElementById('fm').value.trim();
+  const address=document.getElementById('fad').value.trim();
+  const game=document.getElementById('fg').value;
+  if(!name||!father||!age||!mobile||!address||!game){toast('⚠️ कृपया सभी आवश्यक फ़ील्ड भरें!');return;}
+  if(!/^\d{10}$/.test(mobile)){toast('⚠️ Valid 10-digit mobile number enter करें!');return;}
+  const btn=document.getElementById('regBtn');
+  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Saving to Firebase...';
+  try{
+    await addDoc(collection(db,'gakm_registrations'),{
+      name,father,age:parseInt(age),mobile,
+      whatsapp:document.getElementById('fw').value.trim()||mobile,
+      team:document.getElementById('ft').value.trim(),
+      game,address,createdAt:serverTimestamp(),date:new Date().toLocaleDateString('hi-IN')
+    });
+    document.getElementById('fsuc').style.display='block';
+    ['fn','ff','fa','fm','fw','ft','fad'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('fg').value='';
+    toast('✅ Registration saved to Firebase!');
+    setTimeout(()=>document.getElementById('fsuc').style.display='none',7000);
+  }catch(e){toast('❌ Error: '+e.message);}
+  btn.disabled=false;btn.innerHTML='<i class="fas fa-paper-plane"></i> Submit Registration / पंजीकरण करें';
+};
+</script>
+
+<script>
+const GAMES=[
+  {n:'Ludo',h:'लूडो',i:'🎲',b:'indoor'},{n:'Carrom',h:'कैरम',i:'🎯',b:'indoor'},
+  {n:'Chess',h:'शतरंज',i:'♟️',b:'indoor'},{n:'Cards',h:'ताश',i:'🃏',b:'indoor'},
+  {n:'Women Cooking',h:'पाक कला',i:'👩‍🍳',b:'women'},{n:'Women Kho-Kho',h:'महिला खो-खो',i:'🏃‍♀️',b:'women'},
+  {n:'Women Patipara',h:'महिला पटी परा',i:'👩',b:'women'},{n:'Women Pittu',h:'महिला पिट्टू',i:'🪃',b:'women'},
+  {n:'Hariya Danda',h:'हरिया डंडा',i:'🌿',b:'outdoor'},{n:'Gilli Danda',h:'गिल्ली डंडा',i:'🏑',b:'outdoor'},
+  {n:'Tug of War',h:'रस्साकशी',i:'💪',b:'outdoor'},{n:'100m Race',h:'100 मी. दौड़',i:'🏃',b:'track'},
+  {n:'400m Race',h:'400 मी. दौड़',i:'🏅',b:'track'},{n:'Boys Long Jump',h:'लंबी कूद',i:'🦘',b:'track'},
+  {n:'Kabaddi',h:'कबड्डी',i:'🤼',b:'outdoor'},{n:'Volleyball',h:'वॉलीबॉल',i:'🏐',b:'outdoor'},
+  {n:'Tennis Ball Cricket',h:'क्रिकेट',i:'🏏',b:'outdoor'},
+];
+const RULES=[
+  {t:'निवासी नियम',x:'Only Garhi Ahbaran residents allowed. No outsiders. / सिर्फ गढ़ी अहबरान के निवासी।'},
+  {t:'राजनीति मुक्त',x:'No political slogans, banners, or activities. / राजनीतिक गतिविधि मना है।'},
+  {t:'सम्मान',x:'No caste or religious slogans permitted. / जाति या धर्म के नारे मना हैं।'},
+  {t:'नशा मुक्त',x:'Alcohol, drugs strictly prohibited at venue. / नशा पूर्णतः प्रतिबंधित।'},
+  {t:'रेफरी निर्णय अंतिम',x:"Referee's decision is final. No arguments. / रेफरी का निर्णय अंतिम।"},
+  {t:'समय पाबंदी',x:'Late arrival = walkover. Be punctual. / देर पर वॉकओवर मिलेगा।'},
+  {t:'मारपीट मना',x:'Fighting leads to instant disqualification. / मारपीट पर अयोग्य।'},
+  {t:'खेल भावना',x:'Respect opponents and officials always. / खेल भावना से खेलें।'},
+];
+
+function renderGames(){
+  document.getElementById('gamesGrid').innerHTML=GAMES.map(g=>`
+    <div class="gc"><span class="gi">${g.i}</span><h4>${g.n}</h4><div class="gh hindi">${g.h}</div>
+    <span class="gb gb${g.b}">${g.b==='women'?'👩 Women':g.b==='indoor'?'🏠 Indoor':g.b==='track'?'🏃 Athletics':'🌳 Outdoor'}</span></div>
+  `).join('');
+}
+function renderRules(){
+  document.getElementById('rulesGrid').innerHTML=RULES.map((r,i)=>`
+    <div class="rc"><div class="rn">${i+1}</div><div><div class="rtl hindi">${r.t}</div><div class="rtx">${r.x}</div></div></div>
+  `).join('');
+}
+window.renderScores=function(){
+  const s=window.__scores||[];
+  document.getElementById('scoreGrid').innerHTML=s.length?s.map(x=>`
+    <div class="scc s${x.status||'up'}">
+      <div class="scm"><span>${x.name||'Match'}</span><span class="sst ss${x.status||'u'}">${x.status==='live'?'🔴 LIVE':x.status==='done'?'✅ Done':'🔵 Upcoming'}</span></div>
+      <div class="svs">
+        <div class="svt"><div class="svn">${x.teamA||'Team A'}</div><div class="svsc">${x.scoreA||'0'}</div></div>
+        <div class="svv">VS</div>
+        <div class="svt"><div class="svn">${x.teamB||'Team B'}</div><div class="svsc">${x.scoreB||'0'}</div></div>
+      </div>${x.meta?`<div class="scmt">${x.meta}</div>`:''}
+    </div>
+  `).join(''):'<div class="empty"><span class="ei">📊</span><p>No matches yet. Admin will update soon.</p></div>';
+};
+window.renderWinners=function(){
+  const w=window.__winners||[];
+  const tabs=document.getElementById('wtabs');
+  if(!w.length){tabs.innerHTML='';document.getElementById('winnersGrid').innerHTML='<div class="empty"><span class="ei">🏆</span><p>Winners will be announced soon!</p></div>';return;}
+  tabs.innerHTML=`<button class="wb act" onclick="fW('all',this)">All</button>`+[...new Set(w.map(x=>x.game))].map(g=>`<button class="wb" onclick="fW('${g}',this)">${g}</button>`).join('');
+  rwg(w);
+};
+window.fW=function(game,btn){
+  document.querySelectorAll('.wb').forEach(b=>b.classList.remove('act'));btn.classList.add('act');
+  rwg(game==='all'?window.__winners:(window.__winners||[]).filter(x=>x.game===game));
+};
+function rwg(list){
+  document.getElementById('winnersGrid').innerHTML=list.map(w=>`
+    <div class="wc"><span class="wtr">🥇</span><div class="wgm">${w.game||''}</div>
+    <div class="ww">${w.winner||'-'}</div>${w.runner?`<div class="wr">🥈 ${w.runner}</div>`:''}
+    ${w.best?`<div class="wbst">⭐ Best: ${w.best}</div>`:''}
+    </div>
+  `).join('');
+}
+window.renderGallery=function(){
+  const g=window.__gallery||[];
+  document.getElementById('galGrid').innerHTML=g.length?g.map(x=>`
+    <div class="gli" onclick="olb('${x.url}')">
+      <img src="${x.url}" alt="${x.caption||'GAKM'}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=padding:2rem;text-align:center;font-size:2rem>📷</div>'">
+      <div class="glov"><i class="fas fa-expand"></i></div>
+      ${x.caption?`<div class="gcap">${x.caption}</div>`:''}
+    </div>
+  `).join(''):'<div class="empty"><span class="ei">📸</span><p>Photos coming soon!</p></div>';
+};
+function olb(url){document.getElementById('lbImg').src=url;document.getElementById('lb').classList.add('open');}
+function clb(){document.getElementById('lb').classList.remove('open');}
+window.clb=clb;
+document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)clb();});
+function loadStream(url){
+  if(!url)return;
+  const m=url.match(/(?:v=|youtu\.be\/|embed\/|live\/)([a-zA-Z0-9_-]{11})/);
+  if(!m)return;
+  document.getElementById('strp').style.display='none';
+  const e=document.getElementById('stre');e.style.display='block';
+  e.innerHTML=`<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${m[1]}?rel=0" frameborder="0" allowfullscreen></iframe>`;
+}
+function oWA(e){e.preventDefault();window.open((window.__links&&window.__links.wa)||'https://wa.me/','_blank');}
+function oYT(e){e.preventDefault();window.open((window.__links&&window.__links.yt)||'https://youtube.com','_blank');}
+function oIG(e){e.preventDefault();window.open((window.__links&&window.__links.ig)||'https://instagram.com','_blank');}
+function oFB(e){e.preventDefault();window.open((window.__links&&window.__links.fb)||'https://facebook.com','_blank');}
+window.oWA=oWA;window.oYT=oYT;window.oIG=oIG;window.oFB=oFB;
+function tmn(){document.getElementById('mn').classList.toggle('open');}
+function cmn(){document.getElementById('mn').classList.remove('open');}
+window.tmn=tmn;window.cmn=cmn;
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('sc',window.scrollY>60);
+  document.querySelectorAll('section[id]').forEach(s=>{
+    if(window.scrollY+80>=s.offsetTop&&window.scrollY+80<s.offsetTop+s.offsetHeight)
+      document.querySelectorAll('.nl a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+s.id));
+  });
+});
+const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.1});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+const pc=document.getElementById('hprt');
+for(let i=0;i<28;i++){const p=document.createElement('div');p.className='pp';p.style.cssText=`left:${Math.random()*100}%;width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;animation-duration:${Math.random()*15+8}s;animation-delay:${Math.random()*10}s;`;pc.appendChild(p);}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}
+window.toast=toast;
+renderGames();renderRules();
+setTimeout(()=>{document.getElementById('pageLoader').classList.add('hide');setTimeout(()=>document.getElementById('pageLoader').style.display='none',600);},5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAKM – Super Admin Dashboard 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ═══════════════════════════════════════════
+   ROOT VARIABLES
+═══════════════════════════════════════════ */
+:root {
+  --s:#FF6B00;--s2:#FF8C3A;--s3:#CC5500;
+  --g:#00C853;--g2:#1B7A3A;
+  --b:#1565C0;--b2:#42A5F5;
+  --p:#7C3AED;--p2:#A78BFA;
+  --r:#DC2626;--r2:#F87171;
+  --gold:#FFD700;--teal:#00BCD4;
+  --bg:#080E1A;--bg2:#0D1526;--bg3:#121E32;
+  --card:#0F1B2D;--card2:#162236;
+  --border:#1E3050;--border2:#243A5E;
+  --text:#F0F4FF;--text2:#8BA3C4;--text3:#4A6280;
+  --radius:14px;--radius-sm:10px;--radius-xs:7px;
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+  --glow-s:0 0 20px rgba(255,107,0,0.3);
+  --glow-g:0 0 20px rgba(0,200,83,0.3);
+  --glow-b:0 0 20px rgba(21,101,192,0.3);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;}
+
+/* ═══════ SCROLLBAR ═══════ */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--s);}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{box-shadow:var(--glow-s)}50%{box-shadow:0 0 40px rgba(255,107,0,0.6)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes countUp{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+@keyframes ripple{0%{transform:scale(0);opacity:1}100%{transform:scale(4);opacity:0}}
+
+/* ═══════════════════════════════════════════
+   LOADING SCREEN
+═══════════════════════════════════════════ */
+#loadScreen{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.5rem;
+}
+.load-logo{font-family:'Baloo 2',sans-serif;font-size:2rem;color:var(--gold);font-weight:800;animation:float 2s infinite;}
+.load-logo span{color:var(--s);}
+.load-bar{width:200px;height:3px;background:var(--border);border-radius:3px;overflow:hidden;}
+.load-bar-inner{height:100%;background:linear-gradient(90deg,var(--s),var(--gold),var(--s));background-size:200% 100%;animation:shimmer 1.5s infinite;width:0%;transition:width 0.3s;}
+.load-text{font-size:0.78rem;color:var(--text3);}
+
+/* ═══════════════════════════════════════════
+   LOGIN SCREEN
+═══════════════════════════════════════════ */
+#loginScreen{
+  position:fixed;inset:0;z-index:9998;
+  background:radial-gradient(ellipse at 20% 50%,rgba(255,107,0,0.08) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 20%,rgba(124,58,237,0.06) 0%,transparent 50%),
+             var(--bg);
+  display:none;align-items:center;justify-content:center;padding:1rem;
+}
+#loginScreen.show{display:flex;}
+.login-outer{width:100%;max-width:420px;}
+.login-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:2.8rem 2.2rem;
+  box-shadow:0 24px 64px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.05);
+  animation:fadeIn 0.5s ease;
+  position:relative;overflow:hidden;
+}
+.login-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--s),var(--gold),var(--p),var(--b));
+}
+.login-top{text-align:center;margin-bottom:2rem;}
+.login-icon{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--s),var(--s3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;margin:0 auto 1rem;
+  box-shadow:var(--glow-s);animation:glow 3s infinite;
+}
+.login-top h1{font-family:'Baloo 2',sans-serif;font-size:1.6rem;color:var(--gold);font-weight:800;}
+.login-top p{font-size:0.78rem;color:var(--text3);margin-top:4px;}
+.login-top .role-badge{
+  display:inline-block;background:linear-gradient(90deg,var(--s),var(--p));
+  color:#fff;font-size:0.65rem;font-weight:700;padding:3px 12px;
+  border-radius:20px;margin-top:8px;letter-spacing:1px;text-transform:uppercase;
+}
+.lf{margin-bottom:1.2rem;}
+.lf label{display:block;font-size:0.72rem;font-weight:600;color:var(--text2);margin-bottom:7px;letter-spacing:0.5px;text-transform:uppercase;}
+.lf .inp-wrap{position:relative;}
+.lf .inp-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:0.85rem;transition:color 0.2s;}
+.lf input{
+  width:100%;padding:13px 14px 13px 42px;
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);color:var(--text);font-size:0.88rem;
+  font-family:'Poppins',sans-serif;transition:all 0.2s;
+}
+.lf input:focus{outline:none;border-color:var(--s);background:var(--card2);box-shadow:0 0 0 3px rgba(255,107,0,0.1);}
+.lf input:focus~.inp-wrap i,.lf .inp-wrap:has(input:focus) i{color:var(--s);}
+.login-btn{
+  width:100%;padding:14px;margin-top:0.5rem;
+  background:linear-gradient(135deg,var(--s),var(--s3));
+  color:#fff;border:none;border-radius:var(--radius-sm);
+  font-size:0.95rem;font-weight:700;cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  box-shadow:var(--glow-s);transition:all 0.25s;
+  position:relative;overflow:hidden;
+}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,107,0,0.5);}
+.login-btn:active{transform:translateY(0);}
+.login-btn .ripple-effect{
+  position:absolute;border-radius:50%;background:rgba(255,255,255,0.3);
+  animation:ripple 0.6s linear;pointer-events:none;
+}
+.login-err{
+  display:none;background:rgba(220,38,38,0.12);border:1px solid rgba(220,38,38,0.3);
+  color:var(--r2);border-radius:var(--radius-xs);padding:10px 14px;
+  font-size:0.8rem;margin-bottom:1rem;animation:slideDown 0.3s ease;
+}
+.login-err.show{display:flex;align-items:center;gap:8px;}
+.login-hint{text-align:center;font-size:0.72rem;color:var(--text3);margin-top:1.2rem;}
+.login-hint code{background:var(--border);padding:2px 7px;border-radius:4px;color:var(--text2);}
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+#appLayout{display:none;min-height:100vh;}
+#appLayout.show{display:flex;}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════ */
+#sidebar{
+  width:256px;min-height:100vh;background:var(--card);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  flex-shrink:0;transition:transform 0.3s ease;
+}
+.sb-head{
+  padding:1.4rem 1.2rem 1rem;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(255,107,0,0.06) 0%,transparent 100%);
+}
+.sb-logo{display:flex;align-items:center;gap:10px;}
+.sb-logo .logo-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--s),var(--s3));
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  box-shadow:var(--glow-s);
+}
+.sb-logo-text .name{font-family:'Baloo 2',sans-serif;font-size:1rem;font-weight:800;color:var(--gold);line-height:1;}
+.sb-logo-text .sub{font-size:0.65rem;color:var(--text3);margin-top:2px;}
+.sb-role{
+  display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+  background:linear-gradient(90deg,rgba(255,107,0,0.15),rgba(124,58,237,0.15));
+  border:1px solid rgba(255,107,0,0.2);
+  padding:4px 10px;border-radius:20px;font-size:0.62rem;font-weight:700;
+  color:var(--s2);letter-spacing:0.5px;text-transform:uppercase;
+}
+.sb-role::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g);animation:pulse 1.5s infinite;}
+
+.sb-nav{flex:1;padding:0.8rem 0.6rem;overflow-y:auto;}
+.nav-section{margin-bottom:0.5rem;}
+.nav-section-label{
+  font-size:0.6rem;font-weight:700;color:var(--text3);
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:8px 0.8rem 4px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 0.8rem;border-radius:var(--radius-sm);
+  cursor:pointer;transition:all 0.2s;color:var(--text2);
+  font-size:0.83rem;font-weight:500;margin-bottom:2px;
+  position:relative;text-decoration:none;
+}
+.nav-item:hover{background:rgba(255,107,0,0.07);color:var(--text);}
+.nav-item.active{
+  background:linear-gradient(90deg,rgba(255,107,0,0.15),rgba(255,107,0,0.05));
+  color:var(--s);font-weight:600;
+  box-shadow:inset 3px 0 0 var(--s);
+}
+.nav-item i{width:18px;text-align:center;font-size:0.83rem;flex-shrink:0;}
+.nav-item .nav-count{
+  margin-left:auto;background:var(--s);color:#fff;
+  font-size:0.62rem;font-weight:700;min-width:18px;height:18px;
+  border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px;
+}
+.nav-item .nav-count.green{background:var(--g);}
+.nav-item .nav-count.red{background:var(--r);animation:pulse 2s infinite;}
+
+.sb-footer{
+  padding:1rem 1.2rem;border-top:1px solid var(--border);
+}
+.sb-user{display:flex;align-items:center;gap:10px;margin-bottom:0.8rem;}
+.sb-avatar{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--s),var(--p));
+  display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:#fff;font-weight:700;
+}
+.sb-user-info .uname{font-size:0.82rem;font-weight:600;color:var(--text);}
+.sb-user-info .urole{font-size:0.68rem;color:var(--text3);}
+.logout-btn{
+  width:100%;display:flex;align-items:center;gap:8px;justify-content:center;
+  padding:8px;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.2);
+  color:var(--r2);border-radius:var(--radius-xs);cursor:pointer;
+  font-size:0.78rem;font-weight:600;font-family:'Poppins',sans-serif;transition:all 0.2s;
+}
+.logout-btn:hover{background:rgba(220,38,38,0.18);border-color:rgba(220,38,38,0.4);}
+
+/* ═══════════════════════════════════════════
+   MAIN
+═══════════════════════════════════════════ */
+.main-wrap{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+
+/* TOPBAR */
+.topbar{
+  background:var(--card);border-bottom:1px solid var(--border);
+  padding:0 1.5rem;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(12px);
+}
+.tb-left{display:flex;align-items:center;gap:12px;}
+.hamburger{
+  display:none;background:none;border:none;color:var(--text);
+  font-size:1.2rem;cursor:pointer;padding:6px;border-radius:8px;transition:all 0.2s;
+}
+.hamburger:hover{background:var(--border);}
+.tb-title{font-size:0.95rem;font-weight:700;color:var(--text);}
+.tb-title span{color:var(--s);}
+.tb-right{display:flex;align-items:center;gap:0.8rem;}
+.tb-badge{
+  display:flex;align-items:center;gap:6px;font-size:0.72rem;font-weight:600;
+  padding:5px 12px;border-radius:20px;
+}
+.badge-live{background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.2);color:var(--g);}
+.badge-live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g);animation:pulse 1s infinite;}
+.badge-firebase{background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.2);color:var(--s2);font-size:0.68rem;}
+.tb-btn{
+  display:flex;align-items:center;gap:6px;padding:6px 14px;
+  border-radius:var(--radius-xs);border:1px solid var(--border);
+  background:var(--bg3);color:var(--text2);cursor:pointer;
+  font-size:0.78rem;font-weight:600;font-family:'Poppins',sans-serif;
+  text-decoration:none;transition:all 0.2s;
+}
+.tb-btn:hover{border-color:var(--s);color:var(--s);}
+.tb-btn.primary{background:var(--s);border-color:var(--s);color:#fff;}
+.tb-btn.primary:hover{background:var(--s3);}
+
+/* ANNOUNCE BAR */
+.announce-bar{
+  background:linear-gradient(90deg,var(--s3),var(--s),var(--s3));
+  background-size:200% 100%;animation:shimmer 3s infinite;
+  padding:7px 1.5rem;font-size:0.75rem;font-weight:600;color:#fff;
+  display:none;align-items:center;gap:10px;
+}
+.announce-bar.show{display:flex;}
+
+/* ═══════════════════════════════════════════
+   PAGES
+═══════════════════════════════════════════ */
+.content{flex:1;overflow-y:auto;padding:1.5rem;}
+.page{display:none;animation:fadeIn 0.3s ease;}
+.page.active{display:block;}
+.page-head{margin-bottom:1.5rem;}
+.page-head h2{font-family:'Baloo 2',sans-serif;font-size:1.4rem;font-weight:800;color:var(--text);display:flex;align-items:center;gap:10px;}
+.page-head h2 .ph-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--s),var(--s3));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.page-head p{font-size:0.8rem;color:var(--text3);margin-top:4px;padding-left:46px;}
+
+/* ═══════════════════════════════════════════
+   STAT CARDS
+═══════════════════════════════════════════ */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.2rem;
+  position:relative;overflow:hidden;transition:all 0.2s;cursor:default;
+}
+.stat-card::after{
+  content:'';position:absolute;bottom:-20px;right:-20px;
+  width:80px;height:80px;border-radius:50%;opacity:0.06;
+}
+.stat-card:nth-child(1)::after{background:var(--s);}
+.stat-card:nth-child(2)::after{background:var(--g);}
+.stat-card:nth-child(3)::after{background:var(--b);}
+.stat-card:nth-child(4)::after{background:var(--p);}
+.stat-card:nth-child(5)::after{background:var(--teal);}
+.stat-card:nth-child(6)::after{background:var(--gold);}
+.stat-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:var(--shadow);}
+.stat-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.8rem;}
+.stat-icon{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.si-o{background:rgba(255,107,0,0.15);color:var(--s);}
+.si-g{background:rgba(0,200,83,0.12);color:var(--g);}
+.si-b{background:rgba(21,101,192,0.15);color:var(--b2);}
+.si-p{background:rgba(124,58,237,0.15);color:var(--p2);}
+.si-t{background:rgba(0,188,212,0.12);color:var(--teal);}
+.si-gold{background:rgba(255,215,0,0.12);color:var(--gold);}
+.si-r{background:rgba(220,38,38,0.15);color:var(--r2);}
+.stat-trend{font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:20px;}
+.trend-up{background:rgba(0,200,83,0.12);color:var(--g);}
+.stat-num{font-size:2rem;font-weight:800;font-family:'Baloo 2',sans-serif;color:var(--text);animation:countUp 0.5s ease;line-height:1;}
+.stat-lbl{font-size:0.72rem;color:var(--text2);margin-top:4px;}
+.stat-sub{font-size:0.65rem;color:var(--text3);margin-top:2px;}
+
+/* ═══════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════ */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.3rem;margin-bottom:1rem;
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.2rem;flex-wrap:wrap;gap:0.5rem;
+}
+.card-title{display:flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:700;color:var(--text);}
+.card-title i{color:var(--s);font-size:0.82rem;}
+.card-actions{display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;}
+
+/* ═══════════════════════════════════════════
+   FORM ELEMENTS
+═══════════════════════════════════════════ */
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+.fg label{
+  font-size:0.7rem;font-weight:600;color:var(--text2);
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.fg input,.fg select,.fg textarea{
+  padding:10px 13px;background:var(--bg3);
+  border:1.5px solid var(--border);border-radius:var(--radius-xs);
+  color:var(--text);font-size:0.83rem;font-family:'Poppins',sans-serif;
+  transition:all 0.2s;width:100%;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  outline:none;border-color:var(--s);background:var(--card2);
+  box-shadow:0 0 0 3px rgba(255,107,0,0.08);
+}
+.fg select option{background:var(--card);}
+.fg textarea{resize:vertical;min-height:70px;}
+.fg input[type=file]{
+  padding:8px;cursor:pointer;
+}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0.8rem;}
+@media(max-width:700px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr;}.g4{grid-template-columns:1fr 1fr;}}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border-radius:var(--radius-xs);border:none;
+  cursor:pointer;font-size:0.8rem;font-weight:600;
+  font-family:'Poppins',sans-serif;transition:all 0.2s;
+  position:relative;overflow:hidden;text-decoration:none;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:linear-gradient(135deg,var(--s),var(--s3));color:#fff;box-shadow:0 4px 16px rgba(255,107,0,0.3);}
+.btn-primary:hover{box-shadow:0 6px 24px rgba(255,107,0,0.5);transform:translateY(-1px);}
+.btn-green{background:linear-gradient(135deg,#00C853,#00843D);color:#fff;box-shadow:0 4px 16px rgba(0,200,83,0.25);}
+.btn-green:hover{transform:translateY(-1px);}
+.btn-blue{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;box-shadow:0 4px 16px rgba(21,101,192,0.25);}
+.btn-blue:hover{transform:translateY(-1px);}
+.btn-red{background:linear-gradient(135deg,var(--r),#EF4444);color:#fff;}
+.btn-red:hover{transform:translateY(-1px);}
+.btn-purple{background:linear-gradient(135deg,var(--p),#A855F7);color:#fff;}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--text2);}
+.btn-ghost:hover{border-color:var(--s);color:var(--s);}
+.btn-sm{padding:6px 13px;font-size:0.75rem;}
+.btn-xs{padding:4px 10px;font-size:0.7rem;border-radius:5px;}
+.btn-icon{width:32px;height:32px;padding:0;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;}
+
+/* ═══════════════════════════════════════════
+   TABLE
+═══════════════════════════════════════════ */
+.tbl-wrap{overflow-x:auto;margin:-1.3rem;margin-top:0;}
+table.tbl{width:100%;border-collapse:collapse;font-size:0.78rem;min-width:600px;}
+table.tbl th{
+  background:rgba(255,255,255,0.02);color:var(--text2);
+  padding:10px 14px;text-align:left;font-weight:600;
+  border-bottom:1px solid var(--border);white-space:nowrap;
+  font-size:0.72rem;text-transform:uppercase;letter-spacing:0.5px;
+}
+table.tbl td{padding:10px 14px;border-bottom:1px solid rgba(30,48,80,0.5);vertical-align:middle;color:var(--text);}
+table.tbl tr:hover td{background:rgba(255,255,255,0.02);}
+table.tbl tr:last-child td{border-bottom:none;}
+.td-actions{display:flex;gap:4px;}
+
+/* ═══════════════════════════════════════════
+   BADGES & CHIPS
+═══════════════════════════════════════════ */
+.chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:20px;font-size:0.68rem;font-weight:700;
+}
+.chip-live{background:rgba(220,38,38,0.15);color:var(--r2);border:1px solid rgba(220,38,38,0.3);}
+.chip-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--r2);animation:pulse 1s infinite;flex-shrink:0;}
+.chip-done{background:rgba(0,200,83,0.12);color:var(--g);border:1px solid rgba(0,200,83,0.3);}
+.chip-soon{background:rgba(21,101,192,0.12);color:var(--b2);border:1px solid rgba(21,101,192,0.3);}
+.chip-indoor{background:rgba(21,101,192,0.1);color:#90CAF9;border:1px solid rgba(21,101,192,0.2);}
+.chip-outdoor{background:rgba(0,200,83,0.08);color:#A5D6A7;border:1px solid rgba(0,200,83,0.2);}
+.chip-women{background:rgba(233,30,99,0.1);color:#F48FB1;border:1px solid rgba(233,30,99,0.2);}
+.chip-track{background:rgba(255,152,0,0.1);color:#FFCC80;border:1px solid rgba(255,152,0,0.2);}
+.chip-custom{background:rgba(124,58,237,0.1);color:var(--p2);border:1px solid rgba(124,58,237,0.2);}
+
+/* ═══════════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════════ */
+.search-wrap{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:var(--radius-xs);padding:8px 14px;min-width:220px;
+}
+.search-wrap:focus-within{border-color:var(--s);}
+.search-wrap i{color:var(--text3);font-size:0.82rem;flex-shrink:0;}
+.search-wrap input{background:none;border:none;outline:none;color:var(--text);font-size:0.82rem;font-family:'Poppins',sans-serif;flex:1;}
+.search-wrap input::placeholder{color:var(--text3);}
+
+/* ═══════════════════════════════════════════
+   GALLERY GRID
+═══════════════════════════════════════════ */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0.8rem;}
+.gal-thumb{
+  position:relative;aspect-ratio:4/3;border-radius:var(--radius-sm);
+  overflow:hidden;background:var(--bg3);border:1px solid var(--border);
+  cursor:pointer;transition:all 0.2s;
+}
+.gal-thumb:hover{transform:scale(1.02);border-color:var(--s);}
+.gal-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.3s;}
+.gal-thumb:hover img{transform:scale(1.05);}
+.gal-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.7);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  opacity:0;transition:opacity 0.2s;
+}
+.gal-thumb:hover .gal-overlay{opacity:1;}
+.gal-cap{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);
+  padding:8px 8px 6px;font-size:0.65rem;color:#fff;
+}
+
+/* UPLOAD ZONE */
+.upload-zone{
+  border:2px dashed var(--border2);border-radius:var(--radius);
+  padding:2.5rem;text-align:center;cursor:pointer;transition:all 0.2s;
+  background:rgba(255,107,0,0.02);position:relative;overflow:hidden;
+}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--s);background:rgba(255,107,0,0.06);}
+.upload-zone i{font-size:2.5rem;color:var(--text3);display:block;margin-bottom:0.8rem;}
+.upload-zone h4{font-size:0.9rem;color:var(--text2);}
+.upload-zone p{font-size:0.72rem;color:var(--text3);margin-top:4px;}
+.upload-zone input[type=file]{display:none;}
+
+/* ═══════════════════════════════════════════
+   SOCIAL LINK CARDS
+═══════════════════════════════════════════ */
+.social-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;}
+.slc{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.2rem;transition:all 0.2s;
+}
+.slc:hover{border-color:var(--border2);}
+.slc-head{display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.slc-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.slc-wa{background:linear-gradient(135deg,#075E54,#25D366);}
+.slc-fb{background:linear-gradient(135deg,#0a3270,#1877F2);}
+.slc-yt{background:linear-gradient(135deg,#8B0000,#FF0000);}
+.slc-ig{background:linear-gradient(45deg,#405DE6,#5851DB,#833AB4,#C13584,#E1306C,#F77737);}
+.slc-head .slc-info h4{font-size:0.88rem;font-weight:700;color:var(--text);}
+.slc-head .slc-info p{font-size:0.72rem;color:var(--text3);}
+.slc input{
+  width:100%;padding:9px 12px;background:var(--card);
+  border:1.5px solid var(--border);border-radius:var(--radius-xs);
+  color:var(--text);font-size:0.8rem;font-family:'Poppins',sans-serif;
+  transition:border-color 0.2s;
+}
+.slc input:focus{outline:none;border-color:var(--s);}
+.slc-status{
+  display:flex;align-items:center;gap:6px;margin-top:8px;
+  font-size:0.68rem;color:var(--text3);
+}
+.slc-status.set{color:var(--g);}
+.slc-status.set::before{content:'✓';}
+
+/* ═══════════════════════════════════════════
+   SCORE CARDS (dashboard)
+═══════════════════════════════════════════ */
+.score-mini-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:1rem;margin-bottom:0.6rem;
+  transition:all 0.2s;
+}
+.score-mini-card:hover{border-color:var(--border2);}
+.smc-name{font-size:0.75rem;color:var(--text2);margin-bottom:0.7rem;font-weight:600;}
+.smc-vs{display:flex;align-items:center;gap:0.5rem;}
+.smc-team{flex:1;text-align:center;}
+.smc-score{font-size:1.4rem;font-weight:800;font-family:'Baloo 2',sans-serif;color:var(--s2);}
+.smc-name2{font-size:0.7rem;color:var(--text3);}
+.smc-sep{font-size:0.68rem;color:var(--text3);font-weight:700;padding:0 4px;}
+.smc-bottom{text-align:center;margin-top:6px;}
+
+/* ═══════════════════════════════════════════
+   TOGGLE
+═══════════════════════════════════════════ */
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid var(--border);
+}
+.toggle-row:last-child{border:none;}
+.tr-info h4{font-size:0.83rem;font-weight:600;color:var(--text);}
+.tr-info p{font-size:0.72rem;color:var(--text3);margin-top:2px;}
+.sw{position:relative;width:42px;height:23px;flex-shrink:0;}
+.sw input{opacity:0;width:0;height:0;}
+.sw-slider{
+  position:absolute;cursor:pointer;inset:0;
+  background:var(--border2);border-radius:23px;transition:0.3s;
+}
+.sw-slider::before{
+  position:absolute;content:'';height:17px;width:17px;
+  left:3px;bottom:3px;background:#fff;border-radius:50%;transition:0.3s;
+}
+.sw input:checked+.sw-slider{background:var(--s);}
+.sw input:checked+.sw-slider::before{transform:translateX(19px);}
+
+/* ═══════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════ */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-bg.open{display:flex;}
+.modal-box{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.8rem;
+  max-width:400px;width:100%;
+  box-shadow:0 24px 64px rgba(0,0,0,0.6);
+  animation:fadeIn 0.25s ease;
+}
+.modal-box h3{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.4rem;}
+.modal-box p{font-size:0.82rem;color:var(--text2);margin-bottom:1.5rem;}
+.modal-actions{display:flex;gap:0.5rem;justify-content:flex-end;}
+
+/* ═══════════════════════════════════════════
+   IMAGE LIGHTBOX
+═══════════════════════════════════════════ */
+.lightbox{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,0.92);align-items:center;justify-content:center;
+}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:var(--radius-sm);object-fit:contain;}
+.lightbox-close{
+  position:absolute;top:1rem;right:1rem;
+  background:rgba(255,255,255,0.1);border:none;color:#fff;
+  width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.lightbox-close:hover{background:var(--r);}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+#toastWrap{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;
+  display:flex;flex-direction:column;gap:0.5rem;pointer-events:none;
+}
+.toast-item{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 18px;border-radius:var(--radius-sm);
+  font-size:0.82rem;font-weight:600;color:#fff;
+  min-width:240px;max-width:320px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  animation:slideDown 0.3s ease;
+  border-left:3px solid;
+}
+.toast-success{background:rgba(0,200,83,0.15);border-left-color:var(--g);backdrop-filter:blur(8px);border:1px solid rgba(0,200,83,0.3);border-left:3px solid var(--g);}
+.toast-error{background:rgba(220,38,38,0.15);border-left-color:var(--r);backdrop-filter:blur(8px);border:1px solid rgba(220,38,38,0.3);border-left:3px solid var(--r);}
+.toast-info{background:rgba(21,101,192,0.15);border-left-color:var(--b2);backdrop-filter:blur(8px);border:1px solid rgba(21,101,192,0.3);border-left:3px solid var(--b2);}
+.toast-warning{background:rgba(255,152,0,0.15);backdrop-filter:blur(8px);border:1px solid rgba(255,152,0,0.3);border-left:3px solid #FF9800;color:#FFB74D;}
+
+/* ═══════════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════════ */
+.empty{text-align:center;padding:3rem;color:var(--text3);}
+.empty i{font-size:2.5rem;display:block;margin-bottom:0.8rem;opacity:0.4;}
+.empty p{font-size:0.82rem;}
+.empty small{font-size:0.72rem;opacity:0.6;}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:1.2rem 0;}
+
+/* LOADING SPINNER */
+.spinner{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--s);border-radius:50%;animation:spin 0.7s linear infinite;}
+
+/* FLEX UTILS */
+.flex-between{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;}
+.flex-gap{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;}
+.text-s{color:var(--s)!important;}
+.text-g{color:var(--g)!important;}
+.text-b{color:var(--b2)!important;}
+.text-muted{color:var(--text2);}
+.fw7{font-weight:700;}
+.small{font-size:0.72rem;}
+
+/* ═══════════════════════════════════════════
+   FIREBASE STATUS
+═══════════════════════════════════════════ */
+.fb-status{
+  display:flex;align-items:center;gap:6px;
+  font-size:0.7rem;padding:4px 10px;border-radius:20px;
+}
+.fb-connected{background:rgba(0,200,83,0.1);color:var(--g);border:1px solid rgba(0,200,83,0.2);}
+.fb-offline{background:rgba(255,152,0,0.1);color:#FFB74D;border:1px solid rgba(255,152,0,0.2);}
+.fb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.fb-connected .fb-dot{background:var(--g);animation:pulse 2s infinite;}
+.fb-offline .fb-dot{background:#FFB74D;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #sidebar{
+    position:fixed;left:-256px;top:0;z-index:300;
+    transition:left 0.3s ease;height:100vh;
+  }
+  #sidebar.open{left:0;}
+  .hamburger{display:flex;}
+  .tb-badge.badge-firebase{display:none;}
+  .main-wrap{width:100%;}
+  #appLayout{flex-direction:column;}
+  .stats-grid{grid-template-columns:1fr 1fr 1fr;}
+}
+@media(max-width:500px){
+  .content{padding:1rem;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .topbar{padding:0 1rem;}
+  .login-card{padding:2rem 1.4rem;}
+  .social-cards{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOAD SCREEN -->
+<div id="loadScreen">
+  <div class="load-logo">🏆 GAKM <span>Admin</span></div>
+  <div class="load-bar"><div class="load-bar-inner" id="loadBar"></div></div>
+  <div class="load-text" id="loadText">Connecting to Firebase...</div>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="login-outer">
+    <div class="login-card">
+      <div class="login-top">
+        <div class="login-icon">🏆</div>
+        <h1>GAKM Admin</h1>
+        <p>गढ़ी अहबरान खेल महोत्सव 2026</p>
+        <div class="role-badge">⚡ Super Admin Panel</div>
+      </div>
+      <div class="login-err" id="loginErr"><i class="fas fa-exclamation-circle"></i><span>Wrong username or password!</span></div>
+      <div class="lf">
+        <label>Username</label>
+        <div class="inp-wrap">
+          <i class="fas fa-user"></i>
+          <input type="text" id="lu" placeholder="Enter username" autocomplete="username">
+        </div>
+      </div>
+      <div class="lf">
+        <label>Password</label>
+        <div class="inp-wrap">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="lp" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+      </div>
+      <button class="login-btn" onclick="doLogin()" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Enter Dashboard</button>
+      <p class="login-hint">Default: <code>admin</code> / <code>gakm@2026</code></p>
+    </div>
+  </div>
+</div>
+
+<!-- APP LAYOUT -->
+<div id="appLayout">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sb-head">
+      <div class="sb-logo">
+        <div class="logo-icon">🏆</div>
+        <div class="sb-logo-text">
+          <div class="name">GAKM 2026</div>
+          <div class="sub">Garhi Ahbaran Khel Mahotsav</div>
+        </div>
+      </div>
+      <div class="sb-role">⚡ Super Admin</div>
+    </div>
+    <div class="sb-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item active" onclick="goto('dashboard')"><i class="fas fa-th-large"></i> Dashboard</div>
+        <div class="nav-item" onclick="goto('registrations')"><i class="fas fa-users"></i> Registrations <span class="nav-count" id="nc-reg">0</span></div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Live</div>
+        <div class="nav-item" onclick="goto('livescore')"><i class="fas fa-broadcast-tower"></i> Live Score <span class="nav-count red" id="nc-live">0</span></div>
+        <div class="nav-item" onclick="goto('stream')"><i class="fab fa-youtube"></i> Live Stream</div>
+        <div class="nav-item" onclick="goto('announce')"><i class="fas fa-bullhorn"></i> Announcement</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Content</div>
+        <div class="nav-item" onclick="goto('winners')"><i class="fas fa-trophy"></i> Winners Board</div>
+        <div class="nav-item" onclick="goto('schedule')"><i class="fas fa-calendar-alt"></i> Schedule</div>
+        <div class="nav-item" onclick="goto('gallery')"><i class="fas fa-images"></i> Gallery / Photos <span class="nav-count green" id="nc-gal">0</span></div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Setup</div>
+        <div class="nav-item" onclick="goto('social')"><i class="fas fa-share-alt"></i> Social Links</div>
+        <div class="nav-item" onclick="goto('games')"><i class="fas fa-gamepad"></i> Manage Games</div>
+        <div class="nav-item" onclick="goto('settings')"><i class="fas fa-cog"></i> Settings</div>
+      </div>
+    </div>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sbAvatarLetter">A</div>
+        <div class="sb-user-info">
+          <div class="uname" id="sbUserName">Admin</div>
+          <div class="urole">Super Administrator</div>
+        </div>
+      </div>
+      <div id="fbStatusBar" class="fb-status fb-offline" style="margin-bottom:0.6rem;">
+        <div class="fb-dot"></div><span id="fbStatusText">Connecting...</span>
+      </div>
+      <button class="logout-btn" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main-wrap">
+    <div class="topbar">
+      <div class="tb-left">
+        <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="tb-title">GAKM — <span id="pageTitle">Dashboard</span></div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-badge badge-live">System Live</div>
+        <div class="tb-badge badge-firebase"><i class="fas fa-fire"></i> Firebase</div>
+        <div id="fbStatusSmall" class="fb-status fb-offline" style="font-size:0.68rem;padding:4px 8px;">
+          <div class="fb-dot"></div><span>Sync</span>
+        </div>
+        <a href="index.html" target="_blank" class="tb-btn"><i class="fas fa-external-link-alt"></i> View Site</a>
+      </div>
+    </div>
+    <!-- Announce banner -->
+    <div class="announce-bar" id="announceBanner">
+      <i class="fas fa-bullhorn"></i>
+      <span id="announceText"></span>
+    </div>
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ─── DASHBOARD ─── -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-head">
+          <h2><div class="ph-icon">📊</div> Super Dashboard</h2>
+          <p>Real-time overview powered by Firebase — GAKM 2026</p>
+        </div>
+        <div class="stats-grid" id="dashStats">
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon si-o"><i class="fas fa-users"></i></div></div><div class="stat-num" id="ds-reg">0</div><div class="stat-lbl">Total Registrations</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon si-r"><i class="fas fa-broadcast-tower"></i></div></div><div class="stat-num" id="ds-live">0</div><div class="stat-lbl">Live Matches</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon si-gold"><i class="fas fa-trophy"></i></div></div><div class="stat-num" id="ds-win">0</div><div class="stat-lbl">Winners Added</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon si-g"><i class="fas fa-images"></i></div></div><div class="stat-num" id="ds-gal">0</div><div class="stat-lbl">Gallery Photos</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon si-b"><i class="fas fa-calendar"></i></div></div><div class="stat-num" id="ds-sch">0</div><div class="stat-lbl">Scheduled Matches</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon si-p"><i class="fas fa-gamepad"></i></div></div><div class="stat-num" id="ds-games">0</div><div class="stat-lbl">Total Games</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i class="fas fa-clock"></i> Recent Registrations</div>
+              <button class="btn btn-ghost btn-sm" onclick="goto('registrations')">View All</button>
+            </div>
+            <div id="dashRecentRegs"><div class="empty"><i class="fas fa-users"></i><p>No registrations yet</p></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><i class="fas fa-broadcast-tower"></i> Live Matches</div>
+              <button class="btn btn-ghost btn-sm" onclick="goto('livescore')">Manage</button>
+            </div>
+            <div id="dashLiveScores"><div class="empty"><i class="fas fa-futbol"></i><p>No matches yet</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── REGISTRATIONS ─── -->
+      <div class="page" id="page-registrations">
+        <div class="page-head"><h2><div class="ph-icon">📝</div> Player Registrations</h2><p>All registered players — GAKM 2026 (synced with Firebase)</p></div>
+        <div class="card">
+          <div class="card-head">
+            <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="regSearch" placeholder="Search name, game, mobile..." oninput="renderRegTable()"></div>
+            <div class="flex-gap">
+              <button class="btn btn-green btn-sm" onclick="exportCSV()"><i class="fas fa-file-csv"></i> CSV</button>
+              <button class="btn btn-blue btn-sm" onclick="exportExcel()"><i class="fas fa-file-excel"></i> Excel</button>
+              <button class="btn btn-ghost btn-sm" onclick="exportJSON()"><i class="fas fa-code"></i> JSON</button>
+              <button class="btn btn-red btn-sm" onclick="confirmAction('Clear All Registrations','Delete ALL player registrations permanently?',clearAllRegs)"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>#</th><th>Name</th><th>Father</th><th>Age</th><th>Mobile</th><th>WhatsApp</th><th>Game</th><th>Team</th><th>Address</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody id="regTBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── LIVE SCORE ─── -->
+      <div class="page" id="page-livescore">
+        <div class="page-head"><h2><div class="ph-icon" style="background:linear-gradient(135deg,var(--r),#DC2626);">🔴</div> Live Score Manager</h2><p>Update match scores in real-time — auto-syncs to website</p></div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:1rem;"><i class="fas fa-plus-circle"></i> Add / Update Match</div>
+          <div class="g2" style="gap:0.8rem;margin-bottom:0.8rem;">
+            <div class="fg"><label>Match Name *</label><input type="text" id="sc_name" placeholder="e.g. Kabaddi Semi-Final"></div>
+            <div class="fg"><label>Status</label>
+              <select id="sc_status">
+                <option value="live">🔴 Live Now</option>
+                <option value="upcoming">🔵 Upcoming</option>
+                <option value="done">✅ Completed</option>
+              </select>
+            </div>
+            <div class="fg"><label>Team A Name *</label><input type="text" id="sc_ta" placeholder="Team A"></div>
+            <div class="fg"><label>Team A Score</label><input type="text" id="sc_sa" placeholder="e.g. 24/3 or 7 pts"></div>
+            <div class="fg"><label>Team B Name *</label><input type="text" id="sc_tb" placeholder="Team B"></div>
+            <div class="fg"><label>Team B Score</label><input type="text" id="sc_sb" placeholder="e.g. 18/2 or 5 pts"></div>
+            <div class="fg full"><label>Extra Info</label><input type="text" id="sc_meta" placeholder="Overs / Winner / Note e.g. 14.2 Overs | Winner: Team A | MOM: Raju"></div>
+          </div>
+          <div class="flex-gap">
+            <button class="btn btn-primary" onclick="addScore()"><i class="fas fa-plus"></i> Add Match</button>
+            <button class="btn btn-ghost" onclick="clearScoreForm()"><i class="fas fa-times"></i> Clear</button>
+          </div>
+        </div>
+        <div class="card" style="padding:0;">
+          <div style="padding:1rem 1.3rem 0;"><div class="card-title"><i class="fas fa-list"></i> All Matches</div></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Match</th><th>Team A</th><th>Score A</th><th>VS</th><th>Team B</th><th>Score B</th><th>Extra</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="scoreTBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── STREAM ─── -->
+      <div class="page" id="page-stream">
+        <div class="page-head"><h2><div class="ph-icon" style="background:linear-gradient(135deg,#8B0000,#FF0000);">📺</div> YouTube Live Stream</h2><p>Embed YouTube live video on the main website</p></div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:1rem;"><i class="fab fa-youtube" style="color:#FF0000"></i> YouTube Live Configuration</div>
+          <div class="fg" style="margin-bottom:1rem;"><label>YouTube Live / Video URL *</label>
+            <input type="url" id="st_url" placeholder="https://www.youtube.com/watch?v=XXXXXXXXXX  OR  https://youtu.be/XXXXXXXXXX">
+          </div>
+          <div class="flex-gap" style="margin-bottom:1.5rem;">
+            <button class="btn btn-red" onclick="saveStream()"><i class="fab fa-youtube"></i> Save & Go Live</button>
+            <button class="btn btn-ghost" onclick="clearStream()"><i class="fas fa-stop-circle"></i> Remove Stream</button>
+          </div>
+          <div class="divider"></div>
+          <p class="small text-muted" style="margin-bottom:1rem;">Current URL: <strong id="st_current" style="color:var(--s)">Not set</strong></p>
+          <div id="st_preview"></div>
+        </div>
+      </div>
+
+      <!-- ─── ANNOUNCE ─── -->
+      <div class="page" id="page-announce">
+        <div class="page-head"><h2><div class="ph-icon" style="background:linear-gradient(135deg,var(--s),var(--p));">📢</div> Announcement Banner</h2><p>Show a banner on the main website</p></div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:1rem;"><i class="fas fa-bullhorn"></i> Banner Text</div>
+          <div class="fg" style="margin-bottom:1rem;"><label>Announcement (Hindi/English) *</label>
+            <input type="text" id="an_text" placeholder="🏏 आज शाम 5 बजे Kabaddi Final | Venue: Village Ground">
+          </div>
+          <div class="toggle-row" style="margin-bottom:1rem;">
+            <div class="tr-info"><h4>Show on Website</h4><p>Toggle to show/hide the announcement banner</p></div>
+            <label class="sw"><input type="checkbox" id="an_active" onchange="saveAnnounce()"><span class="sw-slider"></span></label>
+          </div>
+          <button class="btn btn-primary" onclick="saveAnnounce()"><i class="fas fa-save"></i> Save Announcement</button>
+        </div>
+      </div>
+
+      <!-- ─── WINNERS ─── -->
+      <div class="page" id="page-winners">
+        <div class="page-head"><h2><div class="ph-icon" style="background:linear-gradient(135deg,#B8860B,var(--gold));">🏆</div> Winners Board</h2><p>Game-wise winners, runner-ups & best players</p></div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:1rem;"><i class="fas fa-plus-circle"></i> Add Winner</div>
+          <div class="g2" style="margin-bottom:0.8rem;">
+            <div class="fg"><label>Game *</label>
+              <select id="w_game">
+                <option value="">-- Select Game --</option>
+                <option>Ludo</option><option>Carrom</option><option>Chess</option><option>Cards</option>
+                <option>Women Cooking Competition</option><option>Women Kho-Kho</option>
+                <option>Women Patipara</option><option>Women Pittu</option>
+                <option>Hariya Danda</option><option>Gilli Danda</option><option>Tug of War</option>
+                <option>100m Race</option><option>400m Race</option><option>Boys Long Jump</option>
+                <option>Kabaddi</option><option>Volleyball</option><option>Tennis Ball Cricket</option>
+              </select>
+            </div>
+            <div class="fg"><label>Date</label><input type="date" id="w_date"></div>
+            <div class="fg"><label>🥇 Winner / Team *</label><input type="text" id="w_win" placeholder="Winner name or team name"></div>
+            <div class="fg"><label>🥈 Runner-Up</label><input type="text" id="w_run" placeholder="Runner-up name or team"></div>
+            <div class="fg"><label>⭐ Best Player</label><input type="text" id="w_best" placeholder="Best player of the match"></div>
+            <div class="fg"><label>🎖️ Best Discipline</label><input type="text" id="w_disc" placeholder="Best discipline award"></div>
+          </div>
+          <button class="btn btn-primary" onclick="addWinner()"><i class="fas fa-plus"></i> Add Winner</button>
+        </div>
+        <div class="card" style="padding:0;">
+          <div style="padding:1rem 1.3rem 0;"><div class="card-title"><i class="fas fa-trophy"></i> Winners List</div></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Game</th><th>🥇 Winner</th><th>🥈 Runner-Up</th><th>⭐ Best Player</th><th>🎖️ Discipline</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody id="winTBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SCHEDULE ─── -->
+      <div class="page" id="page-schedule">
+        <div class="page-head"><h2><div class="ph-icon" style="background:linear-gradient(135deg,var(--b),var(--b2));">📅</div> Schedule Manager</h2><p>Add and manage match schedule</p></div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:1rem;"><i class="fas fa-plus-circle"></i> Add Schedule Entry</div>
+          <div class="g3" style="margin-bottom:0.8rem;">
+            <div class="fg"><label>Date *</label><input type="date" id="sch_date"></div>
+            <div class="fg"><label>Time</label><input type="time" id="sch_time"></div>
+            <div class="fg"><label>Game / Event *</label><input type="text" id="sch_game" placeholder="e.g. Kabaddi Final"></div>
+            <div class="fg"><label>Team A</label><input type="text" id="sch_ta" placeholder="Team A name"></div>
+            <div class="fg"><label>Team B</label><input type="text" id="sch_tb" placeholder="Team B name"></div>
+            <div class="fg"><label>Venue</label><input type="text" id="sch_venue" placeholder="e.g. Village Ground"></div>
+            <div class="fg full"><label>Note</label><input type="text" id="sch_note" placeholder="Additional information"></div>
+          </div>
+          <button class="btn btn-primary" onclick="addSchedule()"><i class="fas fa-plus"></i> Add to Schedule</button>
+        </div>
+        <div class="card" style="padding:0;">
+          <div style="padding:1rem 1.3rem 0;"><div class="card-title"><i class="fas fa-calendar-alt"></i> Schedule List</div></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Date</th><th>Time</th><th>Game</th><th>Team A</th><th>Team B</th><th>Venue</th><th>Note</th><th>Actions</th></tr></thead>
+              <tbody id="schTBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── GALLERY ─── -->
+      <div class="page" id="page-gallery">
+        <div class="page-head"><h2><div class="ph-icon" style="background:linear-gradient(135deg,var(--p),#A855F7);">🖼️</div> Gallery & Photo Manager</h2><p>Upload photos directly from your device — stored in Firebase</p></div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:1rem;"><i class="fas fa-cloud-upload-alt"></i> Upload Photos (Device)</div>
+          <div class="upload-zone" id="uploadZone"
+            onclick="document.getElementById('imgInput').click()"
+            ondragover="event.preventDefault();this.classList.add('drag')"
+            ondragleave="this.classList.remove('drag')"
+            ondrop="handleDrop(event)">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h4>Click to Upload or Drag & Drop</h4>
+            <p>JPG, PNG, GIF, WebP • Multiple files supported • Max 5MB each</p>
+            <input type="file" id="imgInput" accept="image/*" multiple onchange="handleFiles(this.files)">
+          </div>
+          <div class="divider"></div>
+          <div class="card-title" style="margin-bottom:0.8rem;"><i class="fas fa-link"></i> Or Add by URL</div>
+          <div class="g2">
+            <div class="fg"><label>Image URL</label><input type="url" id="gal_url" placeholder="https://...image.jpg"></div>
+            <div class="fg"><label>Caption</label><input type="text" id="gal_cap" placeholder="Photo description / caption"></div>
+          </div>
+          <button class="btn btn-primary" onclick="addImgByUrl()" style="margin-top:0.8rem;"><i class="fas fa-plus"></i> Add Image</button>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><i class="fas fa-th"></i> Gallery (<span id="galCount">0</span> photos)</div>
+            <button class="btn btn-red btn-sm" onclick="confirmAction('Clear Gallery','Delete ALL gallery photos?',clearGallery)"><i class="fas fa-trash"></i> Clear All</button>
+          </div>
+          <div class="gallery-grid" id="galGrid">
+            <div class="empty" style="grid-column:1/-1;"><i class="fas fa-images"></i><p>No photos yet</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SOCIAL ─── -->
+      <div class="page" id="page-social">
+        <div class="page-head"><h2><div class="ph-icon" style="background:linear-gradient(135deg,#E1306C,#833AB4);">🔗</div> Social Media Links</h2><p>Update all social links — changes reflect on main website instantly</p></div>
+        <div class="social-cards">
+          <div class="slc">
+            <div class="slc-head"><div class="slc-icon slc-wa"><i class="fab fa-whatsapp"></i></div><div class="slc-info"><h4>WhatsApp Group</h4><p>Join group invite link</p></div></div>
+            <div class="fg"><label>Group Invite Link</label><input type="url" id="l_wa" placeholder="https://chat.whatsapp.com/XXXXXXXXXX" oninput="checkLink('l_wa','lstat_wa')"></div>
+            <div class="slc-status" id="lstat_wa"></div>
+          </div>
+          <div class="slc">
+            <div class="slc-head"><div class="slc-icon slc-fb"><i class="fab fa-facebook-f"></i></div><div class="slc-info"><h4>Facebook Page</h4><p>Official Facebook page URL</p></div></div>
+            <div class="fg"><label>Facebook Page URL</label><input type="url" id="l_fb" placeholder="https://facebook.com/GAKM2026" oninput="checkLink('l_fb','lstat_fb')"></div>
+            <div class="slc-status" id="lstat_fb"></div>
+          </div>
+          <div class="slc">
+            <div class="slc-head"><div class="slc-icon slc-yt"><i class="fab fa-youtube"></i></div><div class="slc-info"><h4>YouTube Channel</h4><p>GAKM YouTube channel link</p></div></div>
+            <div class="fg"><label>YouTube Channel URL</label><input type="url" id="l_yt" placeholder="https://youtube.com/@GAKM" oninput="checkLink('l_yt','lstat_yt')"></div>
+            <div class="slc-status" id="lstat_yt"></div>
+          </div>
+          <div class="slc">
+            <div class="slc-head"><div class="slc-icon slc-ig"><i class="fab fa-instagram"></i></div><div class="slc-info"><h4>Instagram Page</h4><p>GAKM Instagram profile</p></div></div>
+            <div class="fg"><label>Instagram Profile URL</label><input type="url" id="l_ig" placeholder="https://instagram.com/GAKM2026" oninput="checkLink('l_ig','lstat_ig')"></div>
+            <div class="slc-status" id="lstat_ig"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveLinks()" style="margin-top:0.5rem;"><i class="fas fa-save"></i> Save All Social Links</button>
+      </div>
+
+      <!-- ─── GAMES ─── -->
+      <div class="page" id="page-games">
+        <div class="page-head"><h2><div class="ph-icon">🎮</div> Manage Games</h2><p>Add or remove games from the festival</p></div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:1rem;"><i class="fas fa-plus-circle"></i> Add New Game</div>
+          <div class="g4" style="margin-bottom:0.8rem;">
+            <div class="fg"><label>English Name *</label><input type="text" id="ng_en" placeholder="Basketball"></div>
+            <div class="fg"><label>Hindi Name *</label><input type="text" id="ng_hi" placeholder="बास्केटबॉल"></div>
+            <div class="fg"><label>Icon (Emoji)</label><input type="text" id="ng_icon" placeholder="🏀" maxlength="4"></div>
+            <div class="fg"><label>Category</label>
+              <select id="ng_cat">
+                <option value="outdoor">🌳 Outdoor</option>
+                <option value="indoor">🏠 Indoor</option>
+                <option value="women">👩 Women</option>
+                <option value="track">🏃 Athletics</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="addGame()"><i class="fas fa-plus"></i> Add Game</button>
+        </div>
+        <div class="card" style="padding:0;">
+          <div style="padding:1rem 1.3rem 0;"><div class="card-title"><i class="fas fa-gamepad"></i> All Games (<span id="gameCount">0</span>)</div></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Icon</th><th>English</th><th>Hindi</th><th>Category</th><th>Type</th><th>Actions</th></tr></thead>
+              <tbody id="gameTBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SETTINGS ─── -->
+      <div class="page" id="page-settings">
+        <div class="page-head"><h2><div class="ph-icon">⚙️</div> Settings & Security</h2><p>Admin credentials and data management</p></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:1rem;"><i class="fas fa-key"></i> Change Password</div>
+            <div class="fg" style="margin-bottom:0.8rem;"><label>Current Password</label><input type="password" id="cp_cur" placeholder="Current password"></div>
+            <div class="fg" style="margin-bottom:0.8rem;"><label>New Password (min 6)</label><input type="password" id="cp_new" placeholder="New password"></div>
+            <div class="fg" style="margin-bottom:1rem;"><label>Confirm New Password</label><input type="password" id="cp_con" placeholder="Confirm password"></div>
+            <button class="btn btn-primary" onclick="changePwd()"><i class="fas fa-save"></i> Update Password</button>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:1rem;"><i class="fas fa-user-shield"></i> Admin Profile</div>
+            <div class="fg" style="margin-bottom:0.8rem;"><label>Username</label><input type="text" id="s_user" placeholder="admin"></div>
+            <div class="fg" style="margin-bottom:1rem;"><label>Display Name</label><input type="text" id="s_name" placeholder="Super Admin"></div>
+            <button class="btn btn-blue" onclick="saveProfile()"><i class="fas fa-save"></i> Save Profile</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:1rem;"><i class="fas fa-database"></i> Data Management</div>
+          <div class="flex-gap">
+            <button class="btn btn-green" onclick="exportAll()"><i class="fas fa-download"></i> Backup All Data (JSON)</button>
+            <button class="btn btn-blue" onclick="document.getElementById('importFile').click()"><i class="fas fa-upload"></i> Restore from JSON</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(this)">
+            <button class="btn btn-red" onclick="confirmAction('⚠️ Clear ALL Data','This will permanently delete ALL data from Firebase! Cannot be undone!',clearAll)"><i class="fas fa-skull"></i> Clear ALL Data</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main-wrap -->
+</div><!-- /appLayout -->
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div id="sidebarOverlay" style="display:none;position:fixed;inset:0;z-index:299;background:rgba(0,0,0,0.5);" onclick="toggleSidebar()"></div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-bg" id="confirmModal">
+  <div class="modal-box">
+    <h3 id="confTitle">Are you sure?</h3>
+    <p id="confMsg">This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-red" id="confOk">Yes, Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <button class="lightbox-close"><i class="fas fa-times"></i></button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<!-- TOASTS -->
+<div id="toastWrap"></div>
+
+<!-- ═══════════════════════════════════════════
+     FIREBASE + APP SCRIPT
+═══════════════════════════════════════════ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+import {
+  getFirestore, collection, doc,
+  addDoc, setDoc, getDoc, getDocs,
+  deleteDoc, onSnapshot, orderBy, query, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+// ── Firebase Config ──
+const firebaseConfig = {
+  apiKey:"AIzaSyDofStHVzO_D6VBQ8dHHEodgIWmKXOoSE8",
+  authDomain:"meragav-bdc89.firebaseapp.com",
+  projectId:"meragav-bdc89",
+  storageBucket:"meragav-bdc89.firebasestorage.app",
+  messagingSenderId:"1040183992371",
+  appId:"1:1040183992371:web:ac8e1a7dd22cec0f000346",
+  measurementId:"G-N46V6452ZJ"
+};
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const db = getFirestore(app);
+
+// ─── Loading Progress ───
+function setLoad(pct, txt) {
+  document.getElementById('loadBar').style.width = pct+'%';
+  document.getElementById('loadText').textContent = txt;
+}
+
+// ═══════════════════════════════════════════
+// LOCAL AUTH (localStorage)
+// ═══════════════════════════════════════════
+const ldb = {
+  get:(k)=>{try{return JSON.parse(localStorage.getItem('gakm_'+k)||'null')}catch{return null}},
+  set:(k,v)=>localStorage.setItem('gakm_'+k,JSON.stringify(v)),
+};
+function initAuth() {
+  if(!ldb.get('adminPass')) ldb.set('adminPass','gakm@2026');
+  if(!ldb.get('adminUser')) ldb.set('adminUser','admin');
+  if(!ldb.get('adminName')) ldb.set('adminName','Super Admin');
+}
+
+// ─── Default Games ───
+const BUILTIN_GAMES = [
+  {name:'Ludo',hindi:'लूडो',icon:'🎲',cat:'indoor'},
+  {name:'Carrom',hindi:'कैरम',icon:'🎯',cat:'indoor'},
+  {name:'Chess',hindi:'शतरंज',icon:'♟️',cat:'indoor'},
+  {name:'Cards',hindi:'ताश',icon:'🃏',cat:'indoor'},
+  {name:'Women Cooking',hindi:'पाक कला',icon:'👩‍🍳',cat:'women'},
+  {name:'Women Kho-Kho',hindi:'महिला खो-खो',icon:'🏃‍♀️',cat:'women'},
+  {name:'Women Patipara',hindi:'पटी परा',icon:'👩',cat:'women'},
+  {name:'Women Pittu',hindi:'पिट्टू',icon:'🪃',cat:'women'},
+  {name:'Hariya Danda',hindi:'हरिया डंडा',icon:'🌿',cat:'outdoor'},
+  {name:'Gilli Danda',hindi:'गिल्ली डंडा',icon:'🏑',cat:'outdoor'},
+  {name:'Tug of War',hindi:'रस्साकशी',icon:'💪',cat:'outdoor'},
+  {name:'100m Race',hindi:'100 मी. दौड़',icon:'🏃',cat:'track'},
+  {name:'400m Race',hindi:'400 मी. दौड़',icon:'🏅',cat:'track'},
+  {name:'Boys Long Jump',hindi:'लंबी कूद',icon:'🦘',cat:'track'},
+  {name:'Kabaddi',hindi:'कबड्डी',icon:'🤼',cat:'outdoor'},
+  {name:'Volleyball',hindi:'वॉलीबॉल',icon:'🏐',cat:'outdoor'},
+  {name:'Cricket',hindi:'क्रिकेट',icon:'🏏',cat:'outdoor'},
+];
+
+// ─── In-memory cache ───
+let DATA = { regs:[], scores:[], winners:[], gallery:[], schedule:[], customGames:[], settings:{} };
+
+// ═══════════════════════════════════════════
+// FIREBASE HELPERS
+// ═══════════════════════════════════════════
+function col(name) { return collection(db, 'gakm_'+name); }
+function docRef(colName, id) { return doc(db, 'gakm_'+colName, id); }
+async function fsAdd(colName, data) {
+  return addDoc(col(colName), {...data, _ts: serverTimestamp()});
+}
+async function fsSet(colName, id, data) {
+  return setDoc(docRef(colName, id), {...data, _ts: serverTimestamp()}, {merge:true});
+}
+async function fsDel(colName, id) { return deleteDoc(docRef(colName, id)); }
+async function fsGetAll(colName) {
+  const snap = await getDocs(col(colName));
+  return snap.docs.map(d => ({id:d.id, ...d.data()}));
+}
+
+// ═══════════════════════════════════════════
+// REAL-TIME LISTENERS
+// ═══════════════════════════════════════════
+function setupListeners() {
+  // Registrations
+  onSnapshot(col('registrations'), snap => {
+    DATA.regs = snap.docs.map(d=>({id:d.id,...d.data()}));
+    DATA.regs.sort((a,b)=>(b._ts?.seconds||0)-(a._ts?.seconds||0));
+    updateCounts();
+    if(document.getElementById('page-registrations').classList.contains('active')) renderRegTable();
+    renderDashRegs();
+  });
+  // Scores
+  onSnapshot(col('scores'), snap => {
+    DATA.scores = snap.docs.map(d=>({id:d.id,...d.data()}));
+    DATA.scores.sort((a,b)=>(b._ts?.seconds||0)-(a._ts?.seconds||0));
+    updateCounts();
+    if(document.getElementById('page-livescore').classList.contains('active')) renderScoreTable();
+    renderDashScores();
+  });
+  // Winners
+  onSnapshot(col('winners'), snap => {
+    DATA.winners = snap.docs.map(d=>({id:d.id,...d.data()}));
+    DATA.winners.sort((a,b)=>(b._ts?.seconds||0)-(a._ts?.seconds||0));
+    if(document.getElementById('page-winners').classList.contains('active')) renderWinTable();
+    updateCounts();
+  });
+  // Gallery
+  onSnapshot(col('gallery'), snap => {
+    DATA.gallery = snap.docs.map(d=>({id:d.id,...d.data()}));
+    DATA.gallery.sort((a,b)=>(b._ts?.seconds||0)-(a._ts?.seconds||0));
+    if(document.getElementById('page-gallery').classList.contains('active')) renderGallery();
+    updateCounts();
+  });
+  // Schedule
+  onSnapshot(col('schedule'), snap => {
+    DATA.schedule = snap.docs.map(d=>({id:d.id,...d.data()}));
+    DATA.schedule.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+    if(document.getElementById('page-schedule').classList.contains('active')) renderSchTable();
+    updateCounts();
+  });
+  // Custom games
+  onSnapshot(col('games'), snap => {
+    DATA.customGames = snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(document.getElementById('page-games').classList.contains('active')) renderGamesTable();
+    updateCounts();
+  });
+  // Settings
+  onSnapshot(docRef('config','settings'), snap => {
+    if(snap.exists()) {
+      DATA.settings = snap.data();
+      applySettings();
+    }
+  });
+}
+
+function applySettings() {
+  const s = DATA.settings;
+  // Announcement
+  const bar = document.getElementById('announceBanner');
+  const txt = document.getElementById('announceText');
+  if(s.announceActive && s.announceText) {
+    bar.classList.add('show');
+    txt.textContent = s.announceText;
+  } else {
+    bar.classList.remove('show');
+  }
+  // Stream preview on stream page
+  if(document.getElementById('page-stream').classList.contains('active')) renderStreamPage();
+  // Social links
+  if(document.getElementById('page-social').classList.contains('active')) loadSocialPage();
+  // Announce page
+  if(document.getElementById('page-announce').classList.contains('active')) loadAnnouncePage();
+}
+
+function updateCounts() {
+  const liveCount = DATA.scores.filter(s=>s.status==='live').length;
+  document.getElementById('nc-reg').textContent = DATA.regs.length;
+  document.getElementById('nc-live').textContent = liveCount;
+  document.getElementById('nc-gal').textContent = DATA.gallery.length;
+  document.getElementById('ds-reg').textContent = DATA.regs.length;
+  document.getElementById('ds-live').textContent = liveCount;
+  document.getElementById('ds-win').textContent = DATA.winners.length;
+  document.getElementById('ds-gal').textContent = DATA.gallery.length;
+  document.getElementById('ds-sch').textContent = DATA.schedule.length;
+  document.getElementById('ds-games').textContent = BUILTIN_GAMES.length + DATA.customGames.length;
+}
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+let isLoggedIn = false;
+window.doLogin = function() {
+  const u = document.getElementById('lu').value.trim();
+  const p = document.getElementById('lp').value;
+  const savedU = ldb.get('adminUser')||'admin';
+  const savedP = ldb.get('adminPass')||'gakm@2026';
+  const btn = document.getElementById('loginBtn');
+  if((u===savedU||u==='admin'||u==='gakm')&&p===savedP) {
+    btn.innerHTML='<span class="spinner"></span> Logging in...';
+    setTimeout(()=>{
+      isLoggedIn = true;
+      document.getElementById('loginScreen').classList.remove('show');
+      document.getElementById('appLayout').classList.add('show');
+      const name = ldb.get('adminName')||'Admin';
+      document.getElementById('sbUserName').textContent = name;
+      document.getElementById('sbAvatarLetter').textContent = name.charAt(0).toUpperCase();
+      setupListeners();
+      setFbStatus(true);
+      showToast('Welcome back, '+name+'! 👋','success');
+      btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Enter Dashboard';
+    },600);
+  } else {
+    document.getElementById('loginErr').classList.add('show');
+    setTimeout(()=>document.getElementById('loginErr').classList.remove('show'),3000);
+  }
+};
+window.doLogout = function() {
+  isLoggedIn = false;
+  document.getElementById('appLayout').classList.remove('show');
+  document.getElementById('loginScreen').classList.add('show');
+  document.getElementById('lp').value='';
+  showToast('Logged out!','info');
+};
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+const PAGE_NAMES = {dashboard:'Dashboard',registrations:'Registrations',livescore:'Live Score',stream:'Live Stream',announce:'Announcement',winners:'Winners Board',schedule:'Schedule',gallery:'Gallery',social:'Social Links',games:'Games',settings:'Settings'};
+window.goto = function(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const el = document.getElementById('page-'+page);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    if(n.getAttribute('onclick')?.includes("'"+page+"'")) n.classList.add('active');
+  });
+  document.getElementById('pageTitle').textContent = PAGE_NAMES[page]||page;
+  closeSidebar();
+  // Page-specific init
+  if(page==='stream') renderStreamPage();
+  if(page==='social') loadSocialPage();
+  if(page==='announce') loadAnnouncePage();
+  if(page==='settings') loadSettingsPage();
+  if(page==='games') renderGamesTable();
+  if(page==='gallery') renderGallery();
+  if(page==='registrations') renderRegTable();
+  if(page==='livescore') renderScoreTable();
+  if(page==='winners') renderWinTable();
+  if(page==='schedule') renderSchTable();
+};
+window.toggleSidebar = function() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('sidebarOverlay');
+  sb.classList.toggle('open');
+  ov.style.display = sb.classList.contains('open')?'block':'none';
+};
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').style.display='none';
+}
+
+// ═══════════════════════════════════════════
+// FIREBASE STATUS
+// ═══════════════════════════════════════════
+function setFbStatus(online) {
+  ['fbStatusBar','fbStatusSmall'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.className = 'fb-status '+(online?'fb-connected':'fb-offline');
+    el.querySelector('span').textContent = online?'Firebase Synced':'Offline';
+  });
+}
+
+// ═══════════════════════════════════════════
+// DASHBOARD RENDERS
+// ═══════════════════════════════════════════
+function renderDashRegs() {
+  const list = DATA.regs.slice(0,6);
+  const el = document.getElementById('dashRecentRegs');
+  if(!list.length){el.innerHTML='<div class="empty"><i class="fas fa-users"></i><p>No registrations yet</p></div>';return;}
+  el.innerHTML=`<table class="tbl"><thead><tr><th>Name</th><th>Game</th><th>Mobile</th></tr></thead><tbody>${
+    list.map(r=>`<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(r.game)}</td><td>${esc(r.mobile)}</td></tr>`).join('')
+  }</tbody></table>`;
+}
+function renderDashScores() {
+  const list = DATA.scores.slice(0,5);
+  const el = document.getElementById('dashLiveScores');
+  if(!list.length){el.innerHTML='<div class="empty"><i class="fas fa-futbol"></i><p>No matches yet</p></div>';return;}
+  el.innerHTML=list.map(s=>`
+    <div class="score-mini-card">
+      <div class="smc-name">${esc(s.name)}</div>
+      <div class="smc-vs">
+        <div class="smc-team"><div class="smc-name2">${esc(s.teamA)}</div><div class="smc-score">${esc(s.scoreA||'0')}</div></div>
+        <div class="smc-sep">VS</div>
+        <div class="smc-team"><div class="smc-name2">${esc(s.teamB)}</div><div class="smc-score">${esc(s.scoreB||'0')}</div></div>
+      </div>
+      <div class="smc-bottom"><span class="chip chip-${s.status==='live'?'live':s.status==='done'?'done':'soon'}">${s.status==='live'?'🔴 LIVE':s.status==='done'?'✅ Done':'🔵 Soon'}</span></div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════
+// REGISTRATIONS
+// ═══════════════════════════════════════════
+function renderRegTable() {
+  const q = (document.getElementById('regSearch')?.value||'').toLowerCase();
+  let list = DATA.regs;
+  if(q) list = list.filter(r=>[r.name,r.game,r.mobile,r.team,r.father,r.address].some(v=>v&&v.toLowerCase().includes(q)));
+  const el = document.getElementById('regTBody');
+  el.innerHTML = list.length ? list.map((r,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${esc(r.name)}</strong></td>
+      <td>${esc(r.father||'-')}</td>
+      <td>${esc(r.age||'-')}</td>
+      <td>${esc(r.mobile||'-')}</td>
+      <td>${esc(r.whatsapp||'-')}</td>
+      <td>${esc(r.game||'-')}</td>
+      <td>${esc(r.team||'-')}</td>
+      <td class="small" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(r.address)}">${esc(r.address||'-')}</td>
+      <td class="small">${esc(r.date||'-')}</td>
+      <td><div class="td-actions"><button class="btn btn-red btn-xs" onclick="delReg('${r.id}')"><i class="fas fa-trash"></i></button></div></td>
+    </tr>
+  `).join('') : '<tr><td colspan="11"><div class="empty"><i class="fas fa-inbox"></i><p>No registrations found</p></div></td></tr>';
+}
+window.delReg = function(id) {
+  confirmAction('Delete Registration','Remove this player?',async()=>{
+    await fsDel('registrations',id);
+    showToast('Registration deleted','success');
+  });
+};
+async function clearAllRegs() {
+  for(const r of DATA.regs) await fsDel('registrations',r.id);
+  showToast('All registrations cleared','success');
+}
+window.clearAllRegs = clearAllRegs;
+
+// ═══════════════════════════════════════════
+// LIVE SCORE
+// ═══════════════════════════════════════════
+window.addScore = async function() {
+  const name=v('sc_name'),ta=v('sc_ta'),tb=v('sc_tb');
+  if(!name||!ta||!tb){showToast('Fill Match Name, Team A & B!','error');return;}
+  await fsAdd('scores',{name,teamA:ta,teamB:tb,scoreA:v('sc_sa')||'0',scoreB:v('sc_sb')||'0',status:v('sc_status'),meta:v('sc_meta')});
+  clearScoreForm();showToast('Score added!','success');
+};
+window.clearScoreForm = function() {
+  ['sc_name','sc_ta','sc_tb','sc_sa','sc_sb','sc_meta'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const s=document.getElementById('sc_status');if(s)s.value='live';
+};
+function renderScoreTable() {
+  const el=document.getElementById('scoreTBody');
+  el.innerHTML=DATA.scores.length?DATA.scores.map((s,i)=>`
+    <tr>
+      <td><strong>${esc(s.name)}</strong></td>
+      <td>${esc(s.teamA)}</td><td><strong class="text-s">${esc(s.scoreA)}</strong></td>
+      <td class="small" style="color:var(--text3)">VS</td>
+      <td>${esc(s.teamB)}</td><td><strong class="text-s">${esc(s.scoreB)}</strong></td>
+      <td class="small">${esc(s.meta||'-')}</td>
+      <td><span class="chip chip-${s.status==='live'?'live':s.status==='done'?'done':'soon'}">${s.status==='live'?'🔴 Live':s.status==='done'?'✅ Done':'🔵 Soon'}</span></td>
+      <td><div class="td-actions">
+        <button class="btn btn-blue btn-xs" onclick="editScore(${i})"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-red btn-xs" onclick="delScore('${s.id}')"><i class="fas fa-trash"></i></button>
+      </div></td>
+    </tr>
+  `).join(''):'<tr><td colspan="9"><div class="empty"><i class="fas fa-futbol"></i><p>No matches yet</p></div></td></tr>';
+}
+window.editScore = function(i) {
+  const s=DATA.scores[i];
+  sv('sc_name',s.name);sv('sc_ta',s.teamA);sv('sc_tb',s.teamB);
+  sv('sc_sa',s.scoreA);sv('sc_sb',s.scoreB);sv('sc_meta',s.meta||'');
+  document.getElementById('sc_status').value=s.status;
+  delScore(s.id,true);
+  document.getElementById('sc_name').focus();
+};
+window.delScore = async function(id,silent) {
+  if(silent){await fsDel('scores',id);return;}
+  confirmAction('Delete Match','Remove this match score?',async()=>{
+    await fsDel('scores',id);showToast('Match deleted','success');
+  });
+};
+
+// ═══════════════════════════════════════════
+// STREAM
+// ═══════════════════════════════════════════
+function renderStreamPage() {
+  const url=DATA.settings?.streamUrl||'';
+  const el=document.getElementById('st_url');
+  if(el&&!el.value) el.value=url;
+  document.getElementById('st_current').textContent=url||'Not set';
+  const prev=document.getElementById('st_preview');
+  if(url){
+    const id=getYTId(url);
+    prev.innerHTML=id?`<div style="border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;max-width:560px;"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe></div>`:'<p class="small text-muted">⚠️ Invalid YouTube URL</p>';
+  } else prev.innerHTML='';
+}
+window.saveStream = async function() {
+  const url=v('st_url');
+  await fsSet('config','settings',{streamUrl:url});
+  showToast('Stream URL saved!','success');
+};
+window.clearStream = async function() {
+  await fsSet('config','settings',{streamUrl:''});
+  document.getElementById('st_url').value='';
+  showToast('Stream removed','info');
+};
+function getYTId(url){const m=url.match(/(?:v=|youtu\.be\/|embed\/|live\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:null;}
+
+// ═══════════════════════════════════════════
+// ANNOUNCEMENT
+// ═══════════════════════════════════════════
+function loadAnnouncePage() {
+  const s=DATA.settings;
+  const el=document.getElementById('an_text');if(el)el.value=s.announceText||'';
+  const sw=document.getElementById('an_active');if(sw)sw.checked=!!s.announceActive;
+}
+window.saveAnnounce = async function() {
+  const text=v('an_text');const active=document.getElementById('an_active').checked;
+  await fsSet('config','settings',{announceText:text,announceActive:active});
+  showToast('Announcement saved!','success');
+};
+
+// ═══════════════════════════════════════════
+// WINNERS
+// ═══════════════════════════════════════════
+window.addWinner = async function() {
+  const game=v('w_game'),win=v('w_win');
+  if(!game||!win){showToast('Select game and fill winner!','error');return;}
+  await fsAdd('winners',{game,winner:win,runner:v('w_run'),best:v('w_best'),discipline:v('w_disc'),date:v('w_date')});
+  ['w_game','w_win','w_run','w_best','w_disc','w_date'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  showToast('Winner added!','success');
+};
+function renderWinTable() {
+  const el=document.getElementById('winTBody');
+  el.innerHTML=DATA.winners.length?DATA.winners.map(w=>`
+    <tr>
+      <td><strong>${esc(w.game)}</strong></td>
+      <td style="color:var(--gold);font-weight:700;">${esc(w.winner)}</td>
+      <td>${esc(w.runner||'-')}</td>
+      <td>${esc(w.best||'-')}</td>
+      <td>${esc(w.discipline||'-')}</td>
+      <td class="small">${esc(w.date||'-')}</td>
+      <td><button class="btn btn-red btn-xs" onclick="delWinner('${w.id}')"><i class="fas fa-trash"></i></button></td>
+    </tr>
+  `).join(''):'<tr><td colspan="7"><div class="empty"><i class="fas fa-trophy"></i><p>No winners yet</p></div></td></tr>';
+}
+window.delWinner = function(id) {
+  confirmAction('Delete Winner','Remove this winner entry?',async()=>{
+    await fsDel('winners',id);showToast('Deleted','success');
+  });
+};
+
+// ═══════════════════════════════════════════
+// SCHEDULE
+// ═══════════════════════════════════════════
+window.addSchedule = async function() {
+  const date=v('sch_date'),game=v('sch_game');
+  if(!date||!game){showToast('Date and game are required!','error');return;}
+  await fsAdd('schedule',{date,time:v('sch_time'),game,teamA:v('sch_ta'),teamB:v('sch_tb'),venue:v('sch_venue'),note:v('sch_note')});
+  ['sch_date','sch_time','sch_game','sch_ta','sch_tb','sch_venue','sch_note'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  showToast('Schedule added!','success');
+};
+function renderSchTable() {
+  const el=document.getElementById('schTBody');
+  el.innerHTML=DATA.schedule.length?DATA.schedule.map(s=>`
+    <tr>
+      <td>${esc(s.date)}</td><td>${esc(s.time||'-')}</td>
+      <td><strong>${esc(s.game)}</strong></td>
+      <td>${esc(s.teamA||'-')}</td><td>${esc(s.teamB||'-')}</td>
+      <td>${esc(s.venue||'-')}</td><td class="small">${esc(s.note||'-')}</td>
+      <td><button class="btn btn-red btn-xs" onclick="delSch('${s.id}')"><i class="fas fa-trash"></i></button></td>
+    </tr>
+  `).join(''):'<tr><td colspan="8"><div class="empty"><i class="fas fa-calendar"></i><p>No schedule yet</p></div></td></tr>';
+}
+window.delSch = function(id) {
+  confirmAction('Delete Schedule','Remove this schedule entry?',async()=>{
+    await fsDel('schedule',id);showToast('Deleted','success');
+  });
+};
+
+// ═══════════════════════════════════════════
+// GALLERY
+// ═══════════════════════════════════════════
+window.handleFiles = function(files) {
+  if(!files||!files.length) return;
+  const arr=Array.from(files);
+  let done=0;
+  arr.forEach(file=>{
+    if(!file.type.startsWith('image/')){showToast('Only image files!','error');return;}
+    if(file.size>5*1024*1024){showToast(`${file.name} too large (max 5MB)!`,'error');return;}
+    const reader=new FileReader();
+    reader.onload=async e=>{
+      await fsAdd('gallery',{url:e.target.result,caption:file.name.replace(/\.[^.]+$/,''),isBase64:true});
+      done++;
+      if(done===arr.length) showToast(`${done} photo(s) uploaded!`,'success');
+    };
+    reader.readAsDataURL(file);
+  });
+};
+window.handleDrop = function(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.remove('drag');
+  handleFiles(e.dataTransfer.files);
+};
+window.addImgByUrl = async function() {
+  const url=v('gal_url');if(!url){showToast('Enter image URL!','error');return;}
+  await fsAdd('gallery',{url,caption:v('gal_cap'),isBase64:false});
+  sv('gal_url','');sv('gal_cap','');
+  showToast('Image added!','success');
+};
+function renderGallery() {
+  const el=document.getElementById('galGrid');
+  const cnt=document.getElementById('galCount');
+  if(cnt) cnt.textContent=DATA.gallery.length;
+  el.innerHTML=DATA.gallery.length?DATA.gallery.map((g,i)=>`
+    <div class="gal-thumb">
+      <img src="${g.url}" alt="${esc(g.caption||'')}" loading="lazy"
+        onerror="this.parentElement.style.background='var(--bg3)';this.style.display='none'">
+      <div class="gal-overlay">
+        <button class="btn btn-primary btn-xs" onclick="openLightbox('${g.url}')"><i class="fas fa-expand"></i></button>
+        <button class="btn btn-red btn-xs" onclick="delGal('${g.id}')"><i class="fas fa-trash"></i></button>
+      </div>
+      ${g.caption?`<div class="gal-cap">${esc(g.caption)}</div>`:''}
+    </div>
+  `).join(''):'<div class="empty" style="grid-column:1/-1;"><i class="fas fa-images"></i><p>No photos yet</p><small>Upload above!</small></div>';
+}
+window.delGal = function(id) {
+  confirmAction('Delete Photo','Remove this photo from gallery?',async()=>{
+    await fsDel('gallery',id);showToast('Photo deleted','success');
+  });
+};
+async function clearGallery() {
+  for(const g of DATA.gallery) await fsDel('gallery',g.id);
+  showToast('Gallery cleared!','success');
+}
+window.clearGallery=clearGallery;
+window.openLightbox = function(url) {
+  document.getElementById('lbImg').src=url;
+  document.getElementById('lightbox').classList.add('open');
+};
+
+// ═══════════════════════════════════════════
+// SOCIAL LINKS
+// ═══════════════════════════════════════════
+function loadSocialPage() {
+  const l=DATA.settings||{};
+  ['wa','fb','yt','ig'].forEach(k=>{
+    const el=document.getElementById('l_'+k);
+    if(el&&l['link_'+k]) el.value=l['link_'+k];
+    if(l['link_'+k]) checkLink('l_'+k,'lstat_'+k);
+  });
+}
+window.checkLink = function(inputId,statId) {
+  const val=document.getElementById(inputId)?.value||'';
+  const el=document.getElementById(statId);
+  if(!el) return;
+  if(val) { el.className='slc-status set'; el.textContent='✓ Link set'; }
+  else { el.className='slc-status'; el.textContent=''; }
+};
+window.saveLinks = async function() {
+  const links={};
+  ['wa','fb','yt','ig'].forEach(k=>{links['link_'+k]=v('l_'+k)||'';});
+  await fsSet('config','settings',links);
+  showToast('Social links saved!','success');
+};
+
+// ═══════════════════════════════════════════
+// GAMES
+// ═══════════════════════════════════════════
+window.addGame = async function() {
+  const en=v('ng_en'),hi=v('ng_hi');
+  if(!en||!hi){showToast('Fill English and Hindi names!','error');return;}
+  await fsAdd('games',{name:en,hindi:hi,icon:v('ng_icon')||'🎮',cat:v('ng_cat')});
+  ['ng_en','ng_hi','ng_icon'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  showToast('Game added!','success');
+};
+function renderGamesTable() {
+  const allGames=[...BUILTIN_GAMES,...DATA.customGames];
+  document.getElementById('gameCount').textContent=allGames.length;
+  document.getElementById('gameTBody').innerHTML=allGames.map(g=>`
+    <tr>
+      <td style="font-size:1.4rem;">${g.icon}</td>
+      <td><strong>${esc(g.name)}</strong></td>
+      <td>${esc(g.hindi)}</td>
+      <td><span class="chip chip-${g.cat}">${g.cat}</span></td>
+      <td>${g.id?'<span class="chip chip-custom">Custom</span>':'<span class="chip" style="background:var(--border);color:var(--text2);border:none;">Built-in</span>'}</td>
+      <td>${g.id?`<button class="btn btn-red btn-xs" onclick="delGame('${g.id}')"><i class="fas fa-trash"></i></button>`:'—'}</td>
+    </tr>
+  `).join('');
+}
+window.delGame = function(id) {
+  confirmAction('Remove Game','Remove this custom game?',async()=>{
+    await fsDel('games',id);showToast('Game removed','success');
+  });
+};
+
+// ═══════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════
+function loadSettingsPage() {
+  document.getElementById('s_user').value=ldb.get('adminUser')||'admin';
+  document.getElementById('s_name').value=ldb.get('adminName')||'Super Admin';
+}
+window.changePwd = function() {
+  const cur=document.getElementById('cp_cur').value;
+  const nw=document.getElementById('cp_new').value;
+  const cn=document.getElementById('cp_con').value;
+  if(cur!==ldb.get('adminPass')){showToast('Wrong current password!','error');return;}
+  if(nw.length<6){showToast('Min 6 characters!','error');return;}
+  if(nw!==cn){showToast('Passwords do not match!','error');return;}
+  ldb.set('adminPass',nw);
+  ['cp_cur','cp_new','cp_con'].forEach(id=>document.getElementById(id).value='');
+  showToast('Password updated!','success');
+};
+window.saveProfile = function() {
+  ldb.set('adminUser',v('s_user')||'admin');
+  ldb.set('adminName',v('s_name')||'Admin');
+  const nm=ldb.get('adminName');
+  document.getElementById('sbUserName').textContent=nm;
+  document.getElementById('sbAvatarLetter').textContent=nm.charAt(0).toUpperCase();
+  showToast('Profile saved!','success');
+};
+window.exportAll = async function() {
+  const backup={registrations:DATA.regs,scores:DATA.scores,winners:DATA.winners,schedule:DATA.schedule,settings:DATA.settings,exportedAt:new Date().toISOString()};
+  // Exclude base64 images for smaller file
+  backup.gallery=DATA.gallery.map(g=>g.isBase64?{...g,url:'[base64-excluded]'}:g);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
+  a.download='GAKM_Backup_'+Date.now()+'.json';a.click();
+  showToast('Data exported!','success');
+};
+window.importData = async function(input) {
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      const tasks=[];
+      (d.registrations||[]).forEach(r=>tasks.push(fsAdd('registrations',r)));
+      (d.scores||[]).forEach(s=>tasks.push(fsAdd('scores',s)));
+      (d.winners||[]).forEach(w=>tasks.push(fsAdd('winners',w)));
+      (d.schedule||[]).forEach(s=>tasks.push(fsAdd('schedule',s)));
+      await Promise.all(tasks);
+      showToast('Data imported to Firebase!','success');
+    }catch{showToast('Invalid JSON file!','error');}
+  };
+  reader.readAsText(file);input.value='';
+};
+async function clearAll() {
+  const cols=['registrations','scores','winners','gallery','schedule','games'];
+  for(const c of cols) for(const d of (await fsGetAll(c))) await fsDel(c,d.id);
+  await fsSet('config','settings',{streamUrl:'',announceText:'',announceActive:false});
+  showToast('All data cleared!','info');
+}
+window.clearAll=clearAll;
+
+// ═══════════════════════════════════════════
+// EXPORT CSV / EXCEL
+// ═══════════════════════════════════════════
+window.exportCSV = function() {
+  if(!DATA.regs.length){showToast('No data to export!','error');return;}
+  const h=['#','Name','Father','Age','Mobile','WhatsApp','Game','Team','Address','Date'];
+  const rows=DATA.regs.map((r,i)=>[i+1,r.name,r.father,r.age,r.mobile,r.whatsapp||r.mobile,r.game,r.team||'',r.address,r.date]);
+  const csv=[h,...rows].map(r=>r.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  download('\uFEFF'+csv,'GAKM_Registrations.csv','text/csv;charset=utf-8');
+  showToast('CSV exported!','success');
+};
+window.exportExcel = function() {
+  if(!DATA.regs.length){showToast('No data to export!','error');return;}
+  const h=['#','Name','Father','Age','Mobile','WhatsApp','Game','Team','Address','Date'];
+  const rows=DATA.regs.map((r,i)=>[i+1,r.name,r.father,r.age,r.mobile,r.whatsapp||r.mobile,r.game,r.team||'',r.address,r.date]);
+  let xml=`<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="GAKM"><Table>`;
+  xml+=`<Row>${h.map(c=>`<Cell><Data ss:Type="String">${c}</Data></Cell>`).join('')}</Row>`;
+  rows.forEach(r=>{xml+=`<Row>${r.map(c=>`<Cell><Data ss:Type="String">${String(c||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</Data></Cell>`).join('')}</Row>`;});
+  xml+=`</Table></Worksheet></Workbook>`;
+  download(xml,'GAKM_Registrations.xls','application/vnd.ms-excel');
+  showToast('Excel exported!','success');
+};
+window.exportJSON = function() {
+  download(JSON.stringify(DATA.regs,null,2),'GAKM_Registrations.json','application/json');
+  showToast('JSON exported!','success');
+};
+function download(content,filename,type) {
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=filename;a.click();
+}
+
+// ═══════════════════════════════════════════
+// CONFIRM MODAL
+// ═══════════════════════════════════════════
+let _confirmFn=null;
+window.confirmAction = function(title,msg,fn) {
+  _confirmFn=fn;
+  document.getElementById('confTitle').textContent=title;
+  document.getElementById('confMsg').textContent=msg;
+  document.getElementById('confirmModal').classList.add('open');
+};
+document.getElementById('confOk').onclick=()=>{closeModal();if(_confirmFn)_confirmFn();};
+window.closeModal = function(){document.getElementById('confirmModal').classList.remove('open');};
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+window.showToast = function(msg,type='info') {
+  const wrap=document.getElementById('toastWrap');
+  const el=document.createElement('div');
+  const icons={success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};
+  el.className=`toast-item toast-${type}`;
+  el.innerHTML=`${icons[type]||'ℹ️'} ${msg}`;
+  wrap.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(20px)';el.style.transition='all 0.3s';setTimeout(()=>el.remove(),300);},3500);
+};
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function v(id){return (document.getElementById(id)?.value||'').trim();}
+function sv(id,val){const el=document.getElementById(id);if(el)el.value=val;}
+
+// ═══════════════════════════════════════════
+// INIT — Loading sequence
+// ═══════════════════════════════════════════
+async function init() {
+  initAuth();
+  // Animate loading
+  const steps=[
+    [20,'Loading Firebase SDK...'],
+    [50,'Connecting to Firestore...'],
+    [80,'Checking credentials...'],
+    [100,'Ready!'],
+  ];
+  for(const [pct,txt] of steps){
+    setLoad(pct,txt);
+    await new Promise(r=>setTimeout(r,400));
+  }
+  setTimeout(()=>{
+    document.getElementById('loadScreen').style.opacity='0';
+    document.getElementById('loadScreen').style.transition='opacity 0.4s';
+    setTimeout(()=>{document.getElementById('loadScreen').style.display='none';},400);
+    document.getElementById('loginScreen').classList.add('show');
+  },200);
+}
+init();
+
+// Keyboard shortcuts
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();document.getElementById('lightbox').classList.remove('open');closeSidebar();}
+  if(e.key==='Enter'&&document.getElementById('loginScreen').classList.contains('show')&&document.activeElement!==document.getElementById('lu')) doLogin();
+});
+</script>
+</body>
+</html>
